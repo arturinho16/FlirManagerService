@@ -1,0 +1,57 @@
+<Window x:Class="FLIRServiceManager.Views.ConnectionProfilesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Perfiles de conexión" Icon="../Assets/FLIR-Service-Manager.ico"
+        Width="640" Height="550" MinWidth="380" MinHeight="380"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI Variable, Segoe UI"
+        Background="{DynamicResource ConsoleBackground}" Foreground="{DynamicResource ConsoleText}">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ConsoleTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style TargetType="Button" BasedOn="{StaticResource ConsoleButton}">
+                <Setter Property="Margin" Value="0,4,12,4"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="Perfiles de conexión" FontSize="21" FontWeight="SemiBold" Margin="0,0,0,10"/>
+            <TextBlock Text="Perfiles guardados"/>
+            <DockPanel Margin="0,4,0,10">
+                <Button DockPanel.Dock="Right" Content="Nuevo perfil" Click="New_Click" Margin="8,0,0,0"/>
+                <ComboBox x:Name="SavedProfiles" DisplayMemberPath="Name" Style="{StaticResource ConsoleCombo}"
+                          SelectionChanged="SavedProfile_Changed" AutomationProperties.Name="Perfiles guardados"/>
+            </DockPanel>
+            <TextBlock Text="Nombre del perfil"/>
+            <TextBox x:Name="ProfileName" MaxLength="80" Margin="0,4,0,8" Style="{StaticResource ConsoleTextBox}"
+                     AutomationProperties.Name="Nombre del perfil"/>
+            <TextBlock Text="Marca dos o más servidores del inventario." Foreground="{DynamicResource ConsoleMuted}"
+                       Margin="0,0,0,5" TextWrapping="Wrap"/>
+        </StackPanel>
+        <ListBox Grid.Row="1" x:Name="Servers" SelectionMode="Multiple" AutomationProperties.Name="Servidores del perfil"
+                 Background="{DynamicResource ConsoleSurface}" Foreground="{DynamicResource ConsoleText}"
+                 BorderBrush="{DynamicResource ConsoleBorder}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <CheckBox Content="{Binding Label}" Focusable="False" Foreground="{DynamicResource ConsoleText}" Padding="3"
+                              IsChecked="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}, Mode=TwoWay}"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Grid.Row="2" Margin="0,10,0,0">
+            <TextBlock x:Name="Status" Foreground="{DynamicResource ConsoleMuted}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+            <WrapPanel>
+                <Button Content="Guardar perfil" Click="Save_Click" Style="{StaticResource PrimaryAction}"/>
+                <Button x:Name="RemoveButton" Content="Eliminar perfil" Click="Remove_Click" IsEnabled="False"/>
+                <Button Content="Cerrar" Click="Close_Click" IsCancel="True"/>
+            </WrapPanel>
+        </StackPanel>
+    </Grid>
+</Window>

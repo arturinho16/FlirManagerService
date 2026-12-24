@@ -1,0 +1,899 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLIR Service Manager — Vista Agrupada (Estilo Royal TS)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'accent': '#0EA5E9',
+        'light-primary': '#006591',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0EA5E9',
+        'light-on-primary-container': '#003751',
+        'light-secondary': '#3C627D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B8DFFE',
+        'light-on-secondary-container': '#3D637D',
+        'light-tertiary': '#8A5100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DE8712',
+        'light-on-tertiary-container': '#4D2B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAFF',
+        'light-on-background': '#171C20',
+        'light-surface': '#F6FAFF',
+        'light-surface-dim': '#D6DAE0',
+        'light-surface-bright': '#F6FAFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F4FA',
+        'light-surface-container': '#EAEEF4',
+        'light-surface-container-high': '#E4E8EE',
+        'light-surface-container-highest': '#DEE3E9',
+        'light-on-surface': '#171C20',
+        'light-surface-variant': '#DAE4EE',
+        'light-on-surface-variant': '#3E4850',
+        'light-outline': '#6E7881',
+        'light-outline-variant': '#BEC8D2',
+        'light-inverse-surface': '#2C3135',
+        'light-inverse-on-surface': '#EDF1F7',
+        'light-inverse-primary': '#89CEFF',
+        'dark-primary': '#89CEFF',
+        'dark-on-primary': '#00344D',
+        'dark-primary-container': '#0EA5E9',
+        'dark-on-primary-container': '#003751',
+        'dark-secondary': '#A5CBE9',
+        'dark-on-secondary': '#04344C',
+        'dark-secondary-container': '#234B64',
+        'dark-on-secondary-container': '#94BAD7',
+        'dark-tertiary': '#FFB86E',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#DE8712',
+        'dark-on-tertiary-container': '#4D2B00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1418',
+        'dark-on-background': '#DEE3E9',
+        'dark-surface': '#0F1418',
+        'dark-surface-dim': '#0F1418',
+        'dark-surface-bright': '#353A3E',
+        'dark-surface-container-lowest': '#0A0F13',
+        'dark-surface-container-low': '#171C20',
+        'dark-surface-container': '#1B2024',
+        'dark-surface-container-high': '#252B2F',
+        'dark-surface-container-highest': '#30353A',
+        'dark-on-surface': '#DEE3E9',
+        'dark-surface-variant': '#3E4850',
+        'dark-on-surface-variant': '#BEC8D2',
+        'dark-outline': '#88929B',
+        'dark-outline-variant': '#3E4850',
+        'dark-inverse-surface': '#DEE3E9',
+        'dark-inverse-on-surface': '#2C3135',
+        'dark-inverse-primary': '#006591',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'panel-pad': '12px',
+        'ribbon-pad': '8px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-dark-surface text-dark-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Window & Menu Strip (Royal TS style) -->
+    <header class="bg-dark-surface-container-lowest border-b border-dark-outline-variant">
+      <div class="flex items-center justify-between px-gutter-lg py-gutter-xs border-b border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">hub</span>
+          <span class="font-headline text-title-sm text-dark-on-surface" data-design-text-token="title-sm">FLIR Service Manager</span>
+          <span class="text-dark-on-surface-variant font-body text-body-sm" data-design-text-token="body-sm">— Seguritech</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-primary font-mono text-mono-sm" data-design-text-token="mono-sm">
+            Perfil: Full-RDP
+          </span>
+        </div>
+      </div>
+
+      <!-- Menu Tabs -->
+      <nav aria-label="Menú principal" class="flex items-center gap-gutter-xs px-gutter-lg pt-gutter-xs bg-dark-surface-container-lowest">
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-t-sm font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Archivo</span>
+        </button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-t-sm font-label text-label-lg bg-dark-surface-container-low text-dark-primary border-t border-x border-dark-outline-variant">
+          <span data-design-text-token="label-lg">Inicio</span>
+        </button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-t-sm font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Servicios</span>
+        </button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-t-sm font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Grupos</span>
+        </button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-t-sm font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Vista</span>
+        </button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-t-sm font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Administración</span>
+        </button>
+      </nav>
+
+      <!-- Grouped Ribbon Bar (Royal TS style) -->
+      <div class="flex flex-wrap items-stretch gap-gutter-sm px-gutter-lg py-ribbon-pad bg-dark-surface-container-low border-t border-dark-outline-variant">
+
+        <!-- Ribbon Group: Archivo / Estructura -->
+        <div class="flex flex-col justify-between pr-gutter-md border-r border-dark-outline-variant gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded hover:bg-dark-surface-container-high text-dark-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">add_circle</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Agregar servidor</span>
+            </button>
+            <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded hover:bg-dark-surface-container-high text-dark-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">create_new_folder</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Nuevo grupo</span>
+            </button>
+          </div>
+          <span class="font-label text-label-sm text-dark-on-surface-variant text-center" data-design-text-token="label-sm">Estructura</span>
+        </div>
+
+        <!-- Ribbon Group: Conexión -->
+        <div class="flex flex-col justify-between pr-gutter-md border-r border-dark-outline-variant gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">desktop_windows</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Conectar RDP</span>
+            </button>
+            <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">swap_horiz</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Cambiar modalidad</span>
+            </button>
+          </div>
+          <span class="font-label text-label-sm text-dark-on-surface-variant text-center" data-design-text-token="label-sm">Conexión</span>
+        </div>
+
+        <!-- Ribbon Group: Servicios -->
+        <div class="flex flex-col justify-between pr-gutter-md border-r border-dark-outline-variant gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <button id="btn-refresh-services" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Actualizar servicios</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded hover:bg-dark-surface-container-high text-dark-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">play_arrow</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Iniciar</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded hover:bg-dark-surface-container-high text-dark-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">stop</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Detener</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded hover:bg-dark-surface-container-high text-dark-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">restart_alt</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Reiniciar</span>
+            </button>
+          </div>
+          <span class="font-label text-label-sm text-dark-on-surface-variant text-center" data-design-text-token="label-sm">Servicios</span>
+        </div>
+
+        <!-- Ribbon Group: Seguridad -->
+        <div class="flex flex-col justify-between pr-gutter-md border-r border-dark-outline-variant gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">verified_user</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Verificar TLS</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">tune</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Propiedades</span>
+            </button>
+          </div>
+          <span class="font-label text-label-sm text-dark-on-surface-variant text-center" data-design-text-token="label-sm">Seguridad</span>
+        </div>
+
+        <!-- Ribbon Group: Paneles -->
+        <div class="flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-dark-surface-container-high text-dark-primary border border-dark-outline-variant">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_list</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Ver servicios</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded hover:bg-dark-surface-container-high text-dark-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">grid_view</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Ver panel</span>
+            </button>
+          </div>
+          <span class="font-label text-label-sm text-dark-on-surface-variant text-center" data-design-text-token="label-sm">Vista</span>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Workbench: Left Navigation Tree + Tabbed Workspace -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-[280px_1fr] min-h-0">
+
+      <!-- Left Navigation Panel (Royal TS Navigation Tree) -->
+      <aside class="bg-dark-surface-container-low border-b lg:border-b-0 lg:border-r border-dark-outline-variant flex flex-col justify-between p-panel-pad gap-gutter-md">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">account_tree</span>
+              <h2 class="font-headline text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Navegación</h2>
+            </div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high tabular-nums" data-design-text-token="label-sm">12 equipos</span>
+          </div>
+
+          <!-- Tree Search -->
+          <div class="relative">
+            <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="tree-search" type="text" placeholder="Buscar servidor o grupo..." aria-label="Buscar servidor o grupo" class="w-full pl-9 pr-3 py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-on-surface-variant font-body text-body-sm focus:border-dark-primary focus:ring-0">
+          </div>
+
+          <!-- Grouped Tree -->
+          <nav aria-label="Árbol de servidores agrupados" class="flex flex-col gap-gutter-xs">
+            <!-- Root Workspace -->
+            <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-dark-on-surface">
+              <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+              <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">domain</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Seguritech</span>
+            </div>
+
+            <!-- Group: Zempoala (Expanded) -->
+            <div class="pl-gutter-md flex flex-col gap-gutter-xs" data-tree-group="Zempoala">
+              <button type="button" data-group-toggle="Zempoala" class="flex items-center justify-between w-full px-gutter-sm py-gutter-xs rounded hover:bg-dark-surface-container-high text-left transition-colors duration-state-change">
+                <span class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+                  <span class="material-symbols-outlined text-[16px] text-warning" aria-hidden="true">folder_open</span>
+                  <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Zempoala</span>
+                </span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3</span>
+              </button>
+
+              <div class="pl-gutter-lg flex flex-col gap-gutter-xs" data-group-items="Zempoala">
+                <button type="button" data-server-select="01CCTV-Zempo" class="flex items-center justify-between w-full px-gutter-sm py-gutter-sm rounded bg-dark-surface-container-high border border-dark-primary text-left">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                    <span class="flex flex-col">
+                      <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">01CCTV-Zempo</span>
+                      <span class="font-mono text-mono-sm text-dark-primary tabular-nums" data-design-text-token="mono-sm">10.34.75.3</span>
+                    </span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">RDP</span>
+                </button>
+
+                <button type="button" data-server-select="02CCTV-Zempo" class="flex items-center justify-between w-full px-gutter-sm py-gutter-sm rounded hover:bg-dark-surface-container-high text-left transition-colors duration-state-change">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                    <span class="flex flex-col">
+                      <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">02CCTV-Zempo</span>
+                      <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10.34.75.4</span>
+                    </span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">RDP</span>
+                </button>
+
+                <button type="button" data-server-select="03LPR-Zempo" class="flex items-center justify-between w-full px-gutter-sm py-gutter-sm rounded hover:bg-dark-surface-container-high text-left transition-colors duration-state-change">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span class="w-2 h-2 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+                    <span class="flex flex-col">
+                      <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">03LPR-Zempo</span>
+                      <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10.34.75.10</span>
+                    </span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">WinRM</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Group: Huasca (Expanded) -->
+            <div class="pl-gutter-md flex flex-col gap-gutter-xs" data-tree-group="Huasca">
+              <button type="button" data-group-toggle="Huasca" class="flex items-center justify-between w-full px-gutter-sm py-gutter-xs rounded hover:bg-dark-surface-container-high text-left transition-colors duration-state-change">
+                <span class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+                  <span class="material-symbols-outlined text-[16px] text-warning" aria-hidden="true">folder_open</span>
+                  <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Huasca</span>
+                </span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2</span>
+              </button>
+
+              <div class="pl-gutter-lg flex flex-col gap-gutter-xs" data-group-items="Huasca">
+                <button type="button" data-server-select="01CCTV-HUASCA" class="flex items-center justify-between w-full px-gutter-sm py-gutter-sm rounded hover:bg-dark-surface-container-high text-left transition-colors duration-state-change">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                    <span class="flex flex-col">
+                      <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">01CCTV-HUASCA</span>
+                      <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10.34.81.5</span>
+                    </span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">RDP</span>
+                </button>
+
+                <button type="button" data-server-select="02CCTV-HUASCA" class="flex items-center justify-between w-full px-gutter-sm py-gutter-sm rounded hover:bg-dark-surface-container-high text-left transition-colors duration-state-change">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                    <span class="flex flex-col">
+                      <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">02CCTV-HUASCA</span>
+                      <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10.34.81.6</span>
+                    </span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">RDP</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Collapsed Groups (Cores, LPR, C5) -->
+            <div class="pl-gutter-md flex flex-col gap-gutter-xs">
+              <button type="button" class="flex items-center justify-between w-full px-gutter-sm py-gutter-xs rounded hover:bg-dark-surface-container-high text-left transition-colors duration-state-change">
+                <span class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+                  <span class="material-symbols-outlined text-[16px] text-warning" aria-hidden="true">folder</span>
+                  <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Cores</span>
+                </span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3</span>
+              </button>
+
+              <button type="button" class="flex items-center justify-between w-full px-gutter-sm py-gutter-xs rounded hover:bg-dark-surface-container-high text-left transition-colors duration-state-change">
+                <span class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+                  <span class="material-symbols-outlined text-[16px] text-warning" aria-hidden="true">folder</span>
+                  <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">LPR</span>
+                </span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2</span>
+              </button>
+
+              <button type="button" class="flex items-center justify-between w-full px-gutter-sm py-gutter-xs rounded hover:bg-dark-surface-container-high text-left transition-colors duration-state-change">
+                <span class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+                  <span class="material-symbols-outlined text-[16px] text-warning" aria-hidden="true">folder</span>
+                  <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">C5</span>
+                </span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2</span>
+              </button>
+            </div>
+
+            <!-- Administration Section -->
+            <div class="mt-gutter-sm pt-gutter-sm border-t border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">admin_panel_settings</span>
+                <span class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Administración</span>
+              </div>
+              <button type="button" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded hover:bg-dark-surface-container-high text-dark-on-surface text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">key</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Credenciales y perfiles</span>
+              </button>
+              <button type="button" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded hover:bg-dark-surface-container-high text-dark-on-surface text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">security</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Certificados HTTPS</span>
+              </button>
+            </div>
+          </nav>
+        </div>
+
+        <!-- Bottom Remove Action -->
+        <div class="pt-gutter-sm border-t border-dark-outline-variant">
+          <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-dark-outline-variant text-danger hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Quitar servidor</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Tabbed Workspace -->
+      <main class="flex flex-col min-w-0 bg-dark-surface">
+
+        <!-- Royal TS Multi-Tab Strip -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="bg-dark-surface-container-lowest border-b border-dark-outline-variant">
+          <div role="tablist" aria-label="Pestañas de servidores y grupos" class="flex items-center px-gutter-sm pt-gutter-xs gap-gutter-xs overflow-x-auto">
+            <button role="tab" id="tab-dashboard" aria-selected="false" aria-controls="panel-dashboard" tabindex="-1" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-t-sm text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Resumen general</span>
+            </button>
+
+            <button role="tab" id="tab-zempo" aria-selected="true" aria-controls="panel-zempo" tabindex="0" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-t-sm bg-dark-surface-container text-dark-on-surface border-t-2 border-t-dark-primary border-x border-dark-outline-variant shrink-0">
+              <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">dns</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">01CCTV-Zempo</span>
+              <span class="font-mono text-mono-sm px-gutter-xs rounded-sm bg-dark-secondary-container text-dark-primary" data-design-text-token="mono-sm">RDP</span>
+            </button>
+
+            <button role="tab" id="tab-huasca" aria-selected="false" aria-controls="panel-huasca" tabindex="-1" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-t-sm text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">dns</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">01CCTV-HUASCA</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">RDP</span>
+            </button>
+
+            <button role="tab" id="tab-grupo-zempoala" aria-selected="false" aria-controls="panel-grupo-zempoala" tabindex="-1" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-t-sm text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[16px] text-warning" aria-hidden="true">folder</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Zempoala (Grupo)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Tab Panel: 01CCTV-Zempo -->
+        <section id="panel-zempo" role="tabpanel" aria-labelledby="tab-zempo" class="flex-1 flex flex-col gap-gutter-md p-gutter-lg bg-dark-surface-container">
+
+          <!-- Server Context & Telemetry Header -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Servicios · 01CCTV-Zempo</h1>
+                <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-primary border border-dark-outline-variant tabular-nums" data-design-text-token="mono-sm">10.34.75.3 · HTTPS/5986</span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Modo remoto activo</span>
+              </div>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+                Grupo: Zempoala · Perfil asignado: Full-RDP. Para RDP se solicita autorización por sesión.
+              </p>
+            </div>
+
+            <!-- Glanceable Metric Strip -->
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="px-gutter-md py-gutter-xs rounded bg-dark-surface-container-low border border-dark-outline-variant flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Visibles</span>
+                <span id="count-visible" class="font-mono text-mono-sm text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">9</span>
+              </div>
+              <div class="px-gutter-md py-gutter-xs rounded bg-dark-surface-container-low border border-dark-outline-variant flex items-center gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">En ejecución</span>
+                <span id="count-running" class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">5</span>
+              </div>
+              <div class="px-gutter-md py-gutter-xs rounded bg-dark-surface-container-low border border-dark-outline-variant flex items-center gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Detenidos</span>
+                <span id="count-stopped" class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">4</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter & Service Action Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md bg-dark-surface-container-low p-gutter-md rounded border border-dark-outline-variant">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <label for="group-filter" class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Grupo:</label>
+                <select id="group-filter" class="rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-sm py-gutter-xs pl-gutter-sm pr-8 focus:border-dark-primary focus:ring-0">
+                  <option value="all" selected>FLIR + Windows Update</option>
+                  <option value="FLIR">Solo FLIR Latitude</option>
+                  <option value="Windows Update">Solo Windows Update</option>
+                </select>
+              </div>
+
+              <div class="relative">
+                <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                <input id="service-search" type="text" placeholder="Buscar servicio..." aria-label="Buscar servicio" class="pl-9 pr-3 py-gutter-xs rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-on-surface-variant font-body text-body-sm focus:border-dark-primary focus:ring-0">
+              </div>
+
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input id="only-running" type="checkbox" class="rounded-sm bg-dark-surface-container-lowest border-dark-outline-variant text-dark-primary focus:ring-0">
+                <span class="font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">Solo en ejecución</span>
+              </label>
+            </div>
+
+            <!-- Selected Service Action -->
+            <div class="flex items-center gap-gutter-sm">
+              <select aria-label="Acción para servicio seleccionado" class="rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-sm py-gutter-xs pl-gutter-sm pr-8 focus:border-dark-primary focus:ring-0">
+                <option>Habilitar e iniciar</option>
+                <option>Reiniciar servicio</option>
+                <option>Detener servicio</option>
+                <option>Deshabilitar</option>
+              </select>
+              <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Aplicar a servicio</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Grouped Services Table -->
+          <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="border border-dark-outline-variant rounded bg-dark-surface-container-low overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-dark-surface-container-high border-b border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm">Nombre interno</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm">Nombre visible</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm">Estado</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm">Diagnóstico</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm">Inicio</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm text-dark-on-surface-variant text-right">
+                    <span data-design-text-token="label-sm">PID</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="services-tbody" class="divide-y divide-dark-outline-variant">
+
+                <!-- Group Header: FLIR Latitude -->
+                <tr class="bg-dark-surface-container-highest" data-service-group-header="FLIR">
+                  <td colspan="6" class="py-gutter-xs px-gutter-md">
+                    <div class="flex items-center justify-between">
+                      <span class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-dark-primary" data-design-text-token="label-lg">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+                        Grupo: Servicios FLIR Latitude (4)
+                      </span>
+                      <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">3 en ejecución · 1 detenido</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-service-row data-group="FLIR" data-state="Running" aria-selected="true" class="bg-dark-surface-container-high text-dark-on-surface cursor-pointer">
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-dark-primary"><span data-design-text-token="mono-sm">FLIR.Directory</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-md"><span data-design-text-token="body-md">FLIR Latitude Directory Service</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm">
+                    <span class="inline-flex items-center gap-gutter-xs text-success" data-design-text-token="body-sm">
+                      <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>Running
+                    </span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm text-dark-on-surface-variant"><span data-design-text-token="body-sm">Sin error registrado</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm"><span data-design-text-token="body-sm">Auto</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-right tabular-nums"><span data-design-text-token="mono-sm">4120</span></td>
+                </tr>
+
+                <tr data-service-row data-group="FLIR" data-state="Running" class="hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm"><span data-design-text-token="mono-sm">FLIR.Archiver</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-md"><span data-design-text-token="body-md">FLIR Latitude Archiver</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm">
+                    <span class="inline-flex items-center gap-gutter-xs text-success" data-design-text-token="body-sm">
+                      <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>Running
+                    </span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm text-dark-on-surface-variant"><span data-design-text-token="body-sm">—</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm"><span data-design-text-token="body-sm">Auto</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-right tabular-nums"><span data-design-text-token="mono-sm">4892</span></td>
+                </tr>
+
+                <tr data-service-row data-group="FLIR" data-state="Running" class="hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm"><span data-design-text-token="mono-sm">FLIR.Transcoder</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-md"><span data-design-text-token="body-md">FLIR Latitude Media Transcoder</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm">
+                    <span class="inline-flex items-center gap-gutter-xs text-success" data-design-text-token="body-sm">
+                      <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>Running
+                    </span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm text-dark-on-surface-variant"><span data-design-text-token="body-sm">—</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm"><span data-design-text-token="body-sm">Auto</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-right tabular-nums"><span data-design-text-token="mono-sm">5104</span></td>
+                </tr>
+
+                <tr data-service-row data-group="FLIR" data-state="Stopped" class="hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm"><span data-design-text-token="mono-sm">FLIR.Failover</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-md"><span data-design-text-token="body-md">FLIR Latitude Failover Agent</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm">
+                    <span class="inline-flex items-center gap-gutter-xs text-warning" data-design-text-token="body-sm">
+                      <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>Stopped
+                    </span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm text-dark-on-surface-variant"><span data-design-text-token="body-sm">En espera de nodo primario</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm"><span data-design-text-token="body-sm">Manual</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-right tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">0</span></td>
+                </tr>
+
+                <!-- Group Header: Windows Update -->
+                <tr class="bg-dark-surface-container-highest" data-service-group-header="Windows Update">
+                  <td colspan="6" class="py-gutter-xs px-gutter-md">
+                    <div class="flex items-center justify-between">
+                      <span class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-dark-primary" data-design-text-token="label-lg">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+                        Grupo: Windows Update (5)
+                      </span>
+                      <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">2 en ejecución · 3 detenidos</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-service-row data-group="Windows Update" data-state="Stopped" class="hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm"><span data-design-text-token="mono-sm">wuauserv</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-md"><span data-design-text-token="body-md">Windows Update</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm">
+                    <span class="inline-flex items-center gap-gutter-xs text-warning" data-design-text-token="body-sm">
+                      <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>Stopped
+                    </span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm text-dark-on-surface-variant"><span data-design-text-token="body-sm">Sin error registrado</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm"><span data-design-text-token="body-sm">Disabled</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-right tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">0</span></td>
+                </tr>
+
+                <tr data-service-row data-group="Windows Update" data-state="Running" class="hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm"><span data-design-text-token="mono-sm">BITS</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-md"><span data-design-text-token="body-md">Background Intelligent Transfer Service</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm">
+                    <span class="inline-flex items-center gap-gutter-xs text-success" data-design-text-token="body-sm">
+                      <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>Running
+                    </span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm text-dark-on-surface-variant"><span data-design-text-token="body-sm">—</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm"><span data-design-text-token="body-sm">Auto</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-right tabular-nums"><span data-design-text-token="mono-sm">1832</span></td>
+                </tr>
+
+                <tr data-service-row data-group="Windows Update" data-state="Stopped" class="hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm"><span data-design-text-token="mono-sm">DoSvc</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-md"><span data-design-text-token="body-md">Delivery Optimization</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm">
+                    <span class="inline-flex items-center gap-gutter-xs text-warning" data-design-text-token="body-sm">
+                      <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>Stopped
+                    </span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm text-dark-on-surface-variant"><span data-design-text-token="body-sm">Sin error registrado</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm"><span data-design-text-token="body-sm">Manual</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-right tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">0</span></td>
+                </tr>
+
+                <tr data-service-row data-group="Windows Update" data-state="Running" class="hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm"><span data-design-text-token="mono-sm">UsoSvc</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-md"><span data-design-text-token="body-md">Update Orchestrator Service</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm">
+                    <span class="inline-flex items-center gap-gutter-xs text-success" data-design-text-token="body-sm">
+                      <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>Running
+                    </span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm text-dark-on-surface-variant"><span data-design-text-token="body-sm">—</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm"><span data-design-text-token="body-sm">Auto</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-right tabular-nums"><span data-design-text-token="mono-sm">5532</span></td>
+                </tr>
+
+                <tr data-service-row data-group="Windows Update" data-state="Stopped" class="hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm"><span data-design-text-token="mono-sm">WaaSMedicSvc</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-md"><span data-design-text-token="body-md">Windows Update Medic Service</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm">
+                    <span class="inline-flex items-center gap-gutter-xs text-warning" data-design-text-token="body-sm">
+                      <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>Stopped
+                    </span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm text-dark-on-surface-variant"><span data-design-text-token="body-sm">Sin error registrado</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-body text-body-sm"><span data-design-text-token="body-sm">Manual</span></td>
+                  <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-right tabular-nums text-dark-on-surface-variant"><span data-design-text-token="mono-sm">0</span></td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Results & Legend Footer -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs text-dark-on-surface-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">monitoring</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Consulta correcta · 238 servicios recibidos · 23/12/2026 11:31:44</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm" data-design-text-token="body-sm">
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>En ejecución
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm" data-design-text-token="body-sm">
+                <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>Detenido o en transición
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm" data-design-text-token="body-sm">
+                <span class="w-2 h-2 rounded-full bg-danger" aria-hidden="true"></span>Error del servicio
+              </span>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Secondary Tab Panels (Hidden by default) -->
+        <section id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" hidden class="flex-1 flex flex-col gap-gutter-lg p-gutter-lg bg-dark-surface-container">
+          <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Resumen general — Seguritech</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="p-gutter-lg rounded bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Zempoala</span>
+              <span class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">3 servidores · 2 activos</span>
+            </div>
+            <div class="p-gutter-lg rounded bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Huasca</span>
+              <span class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">2 servidores · 2 activos</span>
+            </div>
+            <div class="p-gutter-lg rounded bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Cores / LPR / C5</span>
+              <span class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">7 servidores · 5 activos</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-huasca" role="tabpanel" aria-labelledby="tab-huasca" hidden class="flex-1 flex flex-col gap-gutter-md p-gutter-lg bg-dark-surface-container">
+          <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Servicios · 01CCTV-HUASCA (10.34.81.5)</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Grupo: Huasca · Conexión WinRM HTTPS/5986 lista para consulta.</p>
+        </section>
+
+        <section id="panel-grupo-zempoala" role="tabpanel" aria-labelledby="tab-grupo-zempoala" hidden class="flex-1 flex flex-col gap-gutter-md p-gutter-lg bg-dark-surface-container">
+          <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Grupo Zempoala (3 equipos)</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Vista consolidada de 01CCTV-Zempo, 02CCTV-Zempo y 03LPR-Zempo.</p>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Bottom Status Bar (Royal TS + FLIR telemetry) -->
+    <footer class="bg-dark-surface-container-lowest border-t border-dark-outline-variant px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <span class="font-label text-label-sm text-dark-primary uppercase tracking-wider" data-design-text-token="label-sm">Servidores remotos</span>
+        <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">01CCTV-Zempo (10.34.75.3)</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">TLS · Certificado válido</span>
+        <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">WinRM · Consulta autenticada (11:31:44)</span>
+        <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2 de 12 conectados</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const groupFilter = document.getElementById('group-filter');
+      const serviceSearch = document.getElementById('service-search');
+      const onlyRunning = document.getElementById('only-running');
+      const rows = Array.from(document.querySelectorAll('[data-service-row]'));
+      const headers = Array.from(document.querySelectorAll('[data-service-group-header]'));
+      const countVisible = document.getElementById('count-visible');
+      const countRunning = document.getElementById('count-running');
+      const countStopped = document.getElementById('count-stopped');
+
+      function applyFilters() {
+        const selectedGroup = groupFilter ? groupFilter.value : 'all';
+        const query = serviceSearch ? serviceSearch.value.trim().toLowerCase() : '';
+        const runningOnly = onlyRunning ? onlyRunning.checked : false;
+
+        let visible = 0;
+        let running = 0;
+        let stopped = 0;
+        const groupCounts = { 'FLIR': 0, 'Windows Update': 0 };
+
+        rows.forEach((row) => {
+          const grp = row.getAttribute('data-group');
+          const state = row.getAttribute('data-state');
+          const text = row.textContent.toLowerCase();
+
+          const matchesGroup = selectedGroup === 'all' || grp === selectedGroup;
+          const matchesQuery = !query || text.includes(query);
+          const matchesState = !runningOnly || state === 'Running';
+
+          const show = matchesGroup && matchesQuery && matchesState;
+          row.hidden = !show;
+
+          if (show) {
+            visible++;
+            groupCounts[grp] = (groupCounts[grp] || 0) + 1;
+            if (state === 'Running') running++;
+            else stopped++;
+          }
+        });
+
+        headers.forEach((hdr) => {
+          const grp = hdr.getAttribute('data-service-group-header');
+          hdr.hidden = (groupCounts[grp] || 0) === 0;
+        });
+
+        if (countVisible) countVisible.textContent = String(visible);
+        if (countRunning) countRunning.textContent = String(running);
+        if (countStopped) countStopped.textContent = String(stopped);
+      }
+
+      if (groupFilter) groupFilter.addEventListener('change', applyFilters);
+      if (serviceSearch) serviceSearch.addEventListener('input', applyFilters);
+      if (onlyRunning) onlyRunning.addEventListener('change', applyFilters);
+
+      // Tab switching
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.getAttribute('aria-controls');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            t.classList.toggle('bg-dark-surface-container', active);
+            t.classList.toggle('text-dark-on-surface', active);
+            t.classList.toggle('border-t-2', active);
+            t.classList.toggle('border-t-dark-primary', active);
+            t.classList.toggle('border-x', active);
+            t.classList.toggle('border-dark-outline-variant', active);
+            t.classList.toggle('text-dark-on-surface-variant', !active);
+          });
+          panels.forEach((p) => {
+            p.hidden = p.id !== targetId;
+          });
+        });
+      });
+
+      // Tree search
+      const treeSearch = document.getElementById('tree-search');
+      const serverButtons = Array.from(document.querySelectorAll('[data-server-select]'));
+      if (treeSearch) {
+        treeSearch.addEventListener('input', () => {
+          const q = treeSearch.value.trim().toLowerCase();
+          serverButtons.forEach((btn) => {
+            btn.hidden = q ? !btn.textContent.toLowerCase().includes(q) : false;
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

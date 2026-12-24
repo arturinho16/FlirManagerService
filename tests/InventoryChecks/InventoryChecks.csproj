@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/FLIRServiceManager/Infrastructure/HostRepository.cs" />
+    <Compile Include="../../src/FLIRServiceManager/Infrastructure/ConnectionProfileRepository.cs" />
+    <Compile Include="../../src/FLIRServiceManager/Infrastructure/RemoteInventoryCsv.cs" />
+    <Compile Include="../../src/FLIRServiceManager/Infrastructure/WinRmTlsInspector.cs" />
+    <Compile Include="../../src/FLIRServiceManager/Models/LaunchMode.cs" />
+    <Compile Include="../../src/FLIRServiceManager/Models/ConnectionProfile.cs" />
+    <Compile Include="../../src/FLIRServiceManager/Models/ManagedHost.cs" />
+    <Compile Include="../../src/FLIRServiceManager/Validation/HostValidator.cs" />
+  </ItemGroup>
+</Project>

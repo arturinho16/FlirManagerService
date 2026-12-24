@@ -1,0 +1,23 @@
+# .NET / Visual Studio
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+publish/
+artifacts/
+
+# Secretos y datos operativos
+*.pfx
+*.p12
+*.key
+*.pem
+*.secrets.json
+*.credentials.json
+hosts.json
+inventory-physical.json
+inventory-virtual.json
+
+# Herramientas
+__pycache__/
+.DS_Store

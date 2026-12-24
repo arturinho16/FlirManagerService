@@ -1,0 +1,748 @@
+<Window x:Class="FLIRServiceManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:FLIRServiceManager.Models"
+        xmlns:views="clr-namespace:FLIRServiceManager.Views"
+        Title="FLIR Service Manager" Icon="Assets/FLIR-Service-Manager.ico" Width="1210" Height="720"
+        MinWidth="520" MinHeight="360" WindowStartupLocation="Manual"
+        WindowStyle="SingleBorderWindow" ResizeMode="CanResize" UseLayoutRounding="True"
+        Background="{DynamicResource ConsoleBackground}" Foreground="{DynamicResource ConsoleText}" FontSize="13" FontFamily="{DynamicResource BodyFont}">
+    <Window.Resources>
+        <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="Views/ConsoleTheme.xaml"/></ResourceDictionary.MergedDictionaries>
+        <BooleanToVisibilityConverter x:Key="PanelVisibility"/>
+        <views:ServiceHeaderWidth x:Key="ServiceHeaderWidth"/>
+        <views:ServiceGroupSummary x:Key="ServiceSummary"/>
+        <Style x:Key="ServiceCategory" TargetType="GroupItem">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GroupItem">
+                        <Expander IsExpanded="True" Collapsed="ServiceCategory_Collapsed"
+                                  Foreground="{DynamicResource ConsoleText}" HorizontalContentAlignment="Stretch"
+                                  AutomationProperties.Name="{Binding Name}">
+                            <Expander.Header>
+                                <Border MinHeight="32" Width="{Binding ViewportWidth, RelativeSource={RelativeSource AncestorType=ScrollViewer}, Converter={StaticResource ServiceHeaderWidth}}" Background="{DynamicResource ConsoleExplorer}"
+                                        Padding="9,4" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource ConsoleLine}">
+                                    <DockPanel VerticalAlignment="Center">
+                                        <TextBlock DockPanel.Dock="Right" MaxWidth="300" TextTrimming="CharacterEllipsis" ToolTip="{Binding Converter={StaticResource ServiceSummary}}" Text="{Binding Converter={StaticResource ServiceSummary}}"
+                                                   Foreground="{DynamicResource ConsoleMuted}" FontSize="12" VerticalAlignment="Center" Margin="18,0,4,0"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Name}" ToolTip="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource ConsoleAccent}" VerticalAlignment="Center"/>
+                                            <Border CornerRadius="8" Background="{DynamicResource ConsoleRaised}" Padding="7,1" Margin="8,0,0,0">
+                                                <TextBlock Text="{Binding ItemCount}" FontSize="12" FontWeight="SemiBold"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </Expander.Header>
+                            <ItemsPresenter/>
+                        </Expander>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <views:RdpConnectedConverter x:Key="RdpConnected"/>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource ConsoleText}"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Margin" Value="0,3,0,5"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Background" Value="{DynamicResource ConsoleBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ConsoleText}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ConsoleBorder}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource ConsoleText}"/>
+        </Style>
+        <Style TargetType="PasswordBox" BasedOn="{StaticResource ConsolePassword}">
+            <Setter Property="Margin" Value="0,3,0,5"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Background" Value="{DynamicResource ConsoleBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ConsoleText}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ConsoleBorder}"/>
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource ConsoleButton}">
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource ConsoleCombo}">
+            <Setter Property="Margin" Value="0,3,8,8"/>
+            <Setter Property="Padding" Value="6,4"/>
+        </Style>
+        <Style x:Key="RibbonSection" TargetType="GroupBox">
+            <Setter Property="Foreground" Value="{DynamicResource ConsoleText}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GroupBox">
+                        <Border BorderThickness="0,0,1,0" BorderBrush="{DynamicResource ConsoleLine}" Padding="8,0,2,3" Margin="0,2">
+                            <StackPanel>
+                                <ContentPresenter/>
+                                <TextBlock Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource ConsoleMuted}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ConnectionTab" TargetType="RadioButton">
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="Foreground" Value="{DynamicResource ConsoleMuted}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Tab" BorderThickness="0,0,0,2" BorderBrush="{DynamicResource ConsoleLine}" Background="Transparent">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentControl Style="{StaticResource Glyph}" Content="{TemplateBinding Tag}" Foreground="{TemplateBinding Foreground}" Margin="0,0,6,0"/>
+                                <ContentPresenter/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource ConsoleAccent}"/>
+                                <Setter TargetName="Tab" Property="BorderBrush" Value="{DynamicResource ConsoleAccent}"/>
+                                <Setter TargetName="Tab" Property="Background" Value="{DynamicResource ConsoleHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tab" Property="Background" Value="{DynamicResource ConsoleRaised}"/></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Tab" Property="BorderBrush" Value="{DynamicResource ConsoleText}"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ConnectionNote" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource ConsoleMuted}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,3,0,7"/>
+        </Style>
+        <Style x:Key="DiagnosticCard" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource ConsoleSurface}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ConsoleLine}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+        <Style x:Key="ServiceCount" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource ConsoleExplorer}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ConsoleLine}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+        </Style>
+        <Style x:Key="CellLabel" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="6,0"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="{DynamicResource ConsoleSurface}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ConsoleText}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ConsoleBorder}"/>
+            <Setter Property="RowBackground" Value="{DynamicResource ConsoleSurface}"/>
+            <Setter Property="AlternatingRowBackground" Value="{DynamicResource ConsoleRaised}"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource ConsoleHover}"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+            <Setter Property="MinRowHeight" Value="32"/>
+            <Setter Property="ColumnHeaderHeight" Value="32"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource ConsoleRaised}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ConsoleText}"/>
+            <Setter Property="Padding" Value="7,5"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ConsoleBorder}"/>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="Foreground" Value="{DynamicResource ConsoleText}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="8,2"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource ConsoleHover}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource ConsoleText}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="DataGridRow">
+            <Setter Property="Foreground" Value="{DynamicResource ConsoleText}"/>
+        </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Grid.IsSharedSizeScope="True">
+    <Grid.RowDefinitions><RowDefinition Name="SessionRow" Height="0"/><RowDefinition/></Grid.RowDefinitions>
+    <Grid Grid.Row="1" Name="ConsolePanel">
+    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" ScrollChanged="WorkspaceScrollChanged"
+                  Visibility="{Binding WorkspaceVisibility, ElementName=RemoteDesktops}">
+    <Grid x:Name="WorkspaceLayout" Width="1000" Height="680">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <Border Background="{DynamicResource ConsoleExplorer}" BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="0,0,0,1" Padding="12,0">
+        <DockPanel MinHeight="34">
+            <Button x:Name="ExplorerToggle" Content="Ocultar panel" Padding="8,3" Click="ToggleExplorer_Click" ToolTip="Alterna el panel de navegación" AutomationProperties.Name="Mostrar u ocultar navegación"/>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,24,0">
+                <ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.server}" Foreground="{DynamicResource ConsoleAccent}"/>
+                <TextBlock Text="FLIR Service Manager" FontWeight="SemiBold" Margin="8,0,0,0"/>
+            </StackPanel>
+            <Menu VerticalAlignment="Center" Background="Transparent" Foreground="{DynamicResource ConsoleText}">
+
+                <Menu.Resources>
+                    <Style TargetType="MenuItem">
+                        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.MenuTextBrushKey}}"/>
+                        <Style.Triggers>
+                            <Trigger Property="Role" Value="TopLevelHeader"><Setter Property="Foreground" Value="{DynamicResource ConsoleText}"/></Trigger>
+                            <Trigger Property="IsHighlighted" Value="True"><Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.MenuTextBrushKey}}"/></Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Menu.Resources>
+                <MenuItem Header="Archivo" Visibility="{Binding Visibility, ElementName=ExportServersButton}">
+                    <MenuItem x:Name="ExportServersButton" Header="Exportar servidores" Click="ExportServers_Click" ToolTip="Exporta el inventario remoto completo a CSV.">
+                        <MenuItem.Icon><ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.download}"/></MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+                <MenuItem Header="Ver">
+                    <MenuItem Name="LightBox" Header="Tema claro" IsCheckable="True" Click="ToggleTheme" ToolTip="Cambia el tema de la sesión."/>
+                </MenuItem>
+                <MenuItem Header="Administración">
+                    <MenuItem Header="Editar grupos" Click="ManageConnectionProfiles_Click" Visibility="{Binding Visibility, ElementName=ConnectionProfilePanel}" IsEnabled="{Binding IsEnabled, ElementName=ConnectionProfilePanel}">
+                        <MenuItem.Icon><ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.users}"/></MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Gestionar credenciales" Click="ManageCredentials_Click">
+                        <MenuItem.Icon><ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.lock}"/></MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+            </Menu>
+        </DockPanel>
+    </Border>
+    <Border Grid.Row="1" Background="{DynamicResource ConsoleSurface}" BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="0,0,0,1" Padding="6,2">
+        <WrapPanel x:Name="CommandRibbon" AutomationProperties.Name="Herramientas de administración">
+            <GroupBox x:Name="StructureTools" Header="Estructura" Style="{StaticResource RibbonSection}" Visibility="{Binding Visibility, ElementName=VmHostAddPanel}" IsEnabled="{Binding IsEnabled, ElementName=ConnectionProfilePanel}">
+                <StackPanel Orientation="Horizontal">
+                    <Button Name="ShowAddHost" Content="Agregar servidor" Tag="{StaticResource icon.server}" Click="ShowAddHost_Click" ToolTip="Abre el formulario de registro en el explorador."/>
+                    <Button Content="Grupos" Tag="{StaticResource icon.users}" ToolTip="Crear o editar grupos de servidores." Click="ManageConnectionProfiles_Click"/>
+                </StackPanel>
+            </GroupBox>
+            <GroupBox x:Name="ConnectionTools" Header="Conexión" Style="{StaticResource RibbonSection}" Visibility="{Binding Visibility, ElementName=ServicesWorkspace}">
+                <StackPanel Orientation="Horizontal">
+                    <Button Name="ConnectRdp" Content="Conectar RDP" Tag="{StaticResource icon.laptop}" DataContext="{Binding SelectedItem, ElementName=HostsListBox}" Visibility="{Binding Visibility, ElementName=RemotePanel}" IsEnabled="{Binding IsEnabled, ElementName=HostsListBox}" ToolTip="{Binding Label}" AutomationProperties.HelpText="Abre o restaura el escritorio del equipo seleccionado." Click="OpenRemoteDesktop_Click"/>
+                    <Button Content="Cambiar modalidad" ToolTip="Vuelve al selector de equipos locales o remotos." Click="ChangeModeButton_Click"/>
+                </StackPanel>
+            </GroupBox>
+            <GroupBox x:Name="ServiceTools" Header="Servicios" Style="{StaticResource RibbonSection}" Visibility="{Binding Visibility, ElementName=ServicesWorkspace}">
+                <StackPanel Orientation="Horizontal">
+                    <Button Tag="{StaticResource icon.refresh-cw}" Content="Actualizar servicios" Style="{StaticResource PrimaryAction}" ToolTip="Consulta los servicios del equipo seleccionado sin cambiar su estado." Click="RefreshButton_Click" Name="RefreshButton" IsEnabled="False"/>
+                    <Button Name="OverviewButton" Content="Resumen" Tag="{StaticResource icon.clipboard-list}" ToolTip="Consulta las lecturas del grupo seleccionado." Click="Overview_Click"/>
+                </StackPanel>
+            </GroupBox>
+<Border Visibility="{Binding Visibility, ElementName=ServicesWorkspace}">
+            <GroupBox x:Name="SecurityTools" Header="Seguridad" Style="{StaticResource RibbonSection}" Visibility="{Binding Visibility, ElementName=RemotePanel}">
+                <StackPanel Orientation="Horizontal">
+                    <Button Visibility="{Binding Visibility, ElementName=RemotePanel}" Name="VerifyCertificateButton" Tag="{StaticResource icon.shield-check}" Content="Verificar TLS" Click="VerifyCertificateButton_Click"
+                                    ToolTip="Comprueba la identidad TLS antes de consultar. No envía credenciales."/>
+                    <ToggleButton x:Name="PropertiesToggle" Checked="PropertiesOpened" Visibility="{Binding Visibility, ElementName=RemotePanel}" Content="Propiedades" AutomationProperties.HelpText="Perfil, límite de espera y diagnóstico TLS y WinRM" ToolTip="Muestra el perfil, el acceso manual y el límite de espera."
+                            MinHeight="34" Padding="12,4" Margin="4" Foreground="{DynamicResource ConsoleText}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border x:Name="Frame" Padding="{TemplateBinding Padding}" BorderThickness="1" CornerRadius="4" BorderBrush="{DynamicResource ConsoleBorder}" Background="{DynamicResource ConsoleRaised}">
+                                        <StackPanel Orientation="Horizontal"><ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.settings}" Foreground="{TemplateBinding Foreground}" Margin="0,0,7,0"/><ContentPresenter VerticalAlignment="Center"/></StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="{DynamicResource ConsoleHover}"/></Trigger>
+                                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource ConsoleAccent}"/><Setter Property="Foreground" Value="{DynamicResource ConsoleAccent}"/></Trigger>
+                                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource ConsoleText}"/></Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                </StackPanel>
+            </GroupBox>
+</Border>
+            <GroupBox x:Name="ViewTools" Header="Vista" Style="{StaticResource RibbonSection}">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="ServersNav" Tag="{StaticResource icon.server}" Content="Ver servicios" ToolTip="Vuelve a la consulta del equipo seleccionado." Click="Servers_Click" Padding="6,3"/>
+                    <Button x:Name="DashboardNav" Tag="{StaticResource icon.layout-dashboard}" Content="Ver panel" ToolTip="Revisa las lecturas de la sesión." Click="Dashboard_Click" Padding="6,3"/>
+                </StackPanel>
+            </GroupBox>
+        </WrapPanel>
+    </Border>
+    <Grid Grid.Row="2">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="ExplorerColumn" Width="280" MinWidth="184" MaxWidth="400"/>
+            <ColumnDefinition x:Name="SplitterColumn" Width="4"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <GridSplitter x:Name="ExplorerSplitter" Grid.Column="1" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" HorizontalAlignment="Stretch" Background="{DynamicResource ConsoleLine}" AutomationProperties.Name="Ancho del explorador"/>
+        <Border Name="ExplorerPane" Background="{DynamicResource ConsoleExplorer}" Padding="10,8">
+          <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel>
+
+                <DockPanel Margin="0,0,0,8">
+                    <Border DockPanel.Dock="Right" CornerRadius="9" Background="{DynamicResource ConsoleRaised}" Padding="8,2" ToolTip="Equipos visibles">
+                        <TextBlock Name="HostCount" Text="{Binding Items.Count, ElementName=HostsListBox}" FontWeight="SemiBold" Foreground="{DynamicResource ConsoleMuted}"/>
+                    </Border>
+                    <ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.server}" Foreground="{DynamicResource ConsoleAccent}" Margin="0,0,7,0"/>
+                    <TextBlock Text="Navegación" FontFamily="{StaticResource HeadingFont}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center"/>
+                </DockPanel>
+                <Grid Visibility="{Binding Visibility, ElementName=ConnectionProfilePanel}" IsEnabled="{Binding IsEnabled, ElementName=HostsListBox}">
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBox Name="HostSearch" Padding="30,5,6,5" Margin="0" TextChanged="HostSearch_Changed" KeyDown="HostSearch_KeyDown"
+                             AutomationProperties.Name="Buscar servidor, IPv4, grupo o municipio" ToolTip="Filtra el árbol por equipo, IPv4, grupo o municipio. Esc limpia la búsqueda."/>
+                    <ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.search}" Foreground="{DynamicResource ConsoleMuted}" HorizontalAlignment="Left" Margin="7,0" IsHitTestVisible="False"/>
+                    <TextBlock Text="Buscar servidor o grupo" TextTrimming="CharacterEllipsis" Margin="31,0,4,0" VerticalAlignment="Center" Foreground="{DynamicResource ConsoleMuted}" IsHitTestVisible="False">
+                        <TextBlock.Style><Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=HostSearch}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+                        </Style></TextBlock.Style>
+                    </TextBlock>
+                    <Button Name="ClearHostSearch" Grid.Column="1" Content="Limpiar" Margin="5,0,0,0" Padding="6,2" MinHeight="32" Visibility="Collapsed" Click="ClearHostSearch_Click" ToolTip="Borra la búsqueda y conserva el perfil."/>
+                </Grid>
+                <StackPanel x:Name="ConnectionProfilePanel" Margin="0,8,0,0" Visibility="Collapsed"
+                                IsEnabled="{Binding IsEnabled, ElementName=HostsListBox}">
+                        <TextBlock Text="Grupo de servidores" FontSize="11" Foreground="{DynamicResource ConsoleMuted}"/>
+                        <ComboBox x:Name="ConnectionScopeBox" DisplayMemberPath="Name" SelectionChanged="ConnectionScope_Changed"
+                                  AutomationProperties.Name="Perfil de conexión"/>
+                </StackPanel>
+                <Expander Name="VmHostAddPanel" Header="Registro de servidor" Margin="0,2,0,4" Foreground="{DynamicResource ConsoleMuted}">
+                    <ScrollViewer MaxHeight="150" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,6,0,0">
+                    <TextBlock Text="Nombre descriptivo" FontSize="11"/>
+                    <TextBox Name="NewNameBox" ToolTip="Ejemplo: Archiver 01"/>
+                    <TextBlock Text="IPv4 del servidor" FontSize="11"/>
+                    <TextBox Name="NewAddressBox" ToolTip="Ejemplo: 192.0.2.10"/>
+                    <TextBlock Text="Grupo" FontSize="11"/>
+                    <TextBox Name="NewGroupBox" MaxLength="80" AutomationProperties.Name="Grupo"/>
+                    <TextBlock Text="Municipio" FontSize="11"/>
+                    <TextBox Name="NewMunicipalityBox" MaxLength="80" AutomationProperties.Name="Municipio"/>
+                    <TextBlock Text="Perfil de credenciales" FontSize="11"/>
+                    <ComboBox Name="NewProfileBox" AutomationProperties.Name="Perfil del nuevo servidor"/>
+                    <TextBlock Text="WinRM HTTPS (5986)" Foreground="{DynamicResource ConsoleText}" Margin="0,4,0,9"/>
+                    <WrapPanel>
+                        <Button Content="Agregar servidor" Click="AddHostButton_Click"/>
+                    </WrapPanel>
+                    </StackPanel>
+                    </ScrollViewer>
+                    </Expander>
+                <Button Name="GroupToggle" Visibility="{Binding Visibility, ElementName=ConnectionProfilePanel}" Content="Contraer grupos" Click="GroupToggle_Click" ToolTip="Pliega o despliega los grupos sin cambiar el destino." MinHeight="32" Padding="6,2" Margin="0,2,0,5"/>
+                <TextBlock Name="EmptyTree" Text="Sin coincidencias. Revisa la búsqueda o el grupo." TextWrapping="Wrap" Foreground="{DynamicResource ConsoleMuted}" Visibility="Collapsed" Margin="3,8" AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
+                <ListBox Grid.Row="1" Name="HostsListBox" Tag="{Binding ConnectedAddresses, ElementName=RemoteDesktops}" AutomationProperties.Name="Árbol de equipos y conexiones" SelectionChanged="HostsListBox_SelectionChanged" MouseDoubleClick="Servers_Click"
+                         Background="{DynamicResource ConsoleExplorer}" Foreground="{DynamicResource ConsoleText}" BorderBrush="{DynamicResource ConsoleBorder}"
+                         BorderThickness="0" FontSize="13" Padding="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Border x:Name="HostSurface" BorderThickness="1" CornerRadius="5" BorderBrush="Transparent" Background="Transparent" Padding="5,6" Margin="0,2">
+                                        <ContentPresenter/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="HostSurface" Property="Background" Value="{DynamicResource ConsoleRaised}"/></Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="HostSurface" Property="BorderBrush" Value="{DynamicResource ConsoleAccent}"/>
+                                            <Setter TargetName="HostSurface" Property="Background" Value="{DynamicResource ConsoleHover}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="HostSurface" Property="BorderThickness" Value="2"/><Setter TargetName="HostSurface" Property="BorderBrush" Value="{DynamicResource ConsoleText}"/></Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.GroupStyle>
+                    <GroupStyle>
+                        <GroupStyle.ContainerStyle>
+                            <Style TargetType="GroupItem">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="GroupItem">
+                                            <Expander IsExpanded="True" Expanded="GroupExpansion_Changed" Collapsed="GroupExpansion_Changed" Foreground="{DynamicResource ConsoleText}" Margin="0,4">
+                                                <Expander.Header>
+                                                    <StackPanel Orientation="Horizontal" Margin="4,4">
+                                                        <ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.users}" Foreground="{DynamicResource ConsoleWarning}"/>
+                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="6,0" MaxWidth="116" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                                        <Border Background="{DynamicResource ConsoleRaised}" Padding="6,1" CornerRadius="8"><TextBlock Text="{Binding ItemCount}" Foreground="{DynamicResource ConsoleMuted}" FontSize="11"/></Border>
+                                                    </StackPanel>
+                                                </Expander.Header>
+                                                <Border Margin="9,3,0,0" BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="1,0,0,0" Padding="6,0,0,0"><ItemsPresenter/></Border>
+                                            </Expander>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </GroupStyle.ContainerStyle>
+                    </GroupStyle>
+                </ListBox.GroupStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Expander Foreground="{DynamicResource ConsoleText}" IsExpanded="False" Expanded="Host_Expanded" ToolTip="{Binding Label}">
+                            <Expander.Header>
+                                <StackPanel Margin="4,0">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Address}" FontFamily="{StaticResource TechnicalFont}" Foreground="{DynamicResource ConsoleAccent}" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="RDP activo" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource ConsoleConnectedText}" Margin="0,2,0,0">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Value="True">
+                                                        <DataTrigger.Binding>
+                                                            <MultiBinding Converter="{StaticResource RdpConnected}">
+                                                                <Binding Path="Address"/>
+                                                                <Binding Path="Tag" RelativeSource="{RelativeSource AncestorType=ListBox}"/>
+                                                            </MultiBinding>
+                                                        </DataTrigger.Binding>
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsExpanded, RelativeSource={RelativeSource AncestorType=Expander}}" Value="True">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Expander.Header>
+                            <Border BorderThickness="1,0,0,0" BorderBrush="{DynamicResource ConsoleBorder}" Margin="9,6,0,0" Padding="9,0,0,0">
+                                <StackPanel>
+                                    <Button Click="ShowHostServices_Click" Tag="{StaticResource icon.server}">
+                                        <Button.Style>
+                                            <Style TargetType="Button" BasedOn="{StaticResource TreeAction}">
+                                                <Setter Property="Content" Value="WinRM"/>
+                                                <Setter Property="ToolTip" Value="Ver servicios por HTTPS 5986. Actualiza para consultar."/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsLocal}" Value="True">
+                                                        <Setter Property="Content" Value="Local"/>
+                                                        <Setter Property="ToolTip" Value="Ver servicios del equipo local."/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                    <Button Tag="{StaticResource icon.laptop}" Click="OpenRemoteDesktop_Click">
+                                        <Button.Style>
+                                            <Style TargetType="Button" BasedOn="{StaticResource TreeAction}">
+                                                <Setter Property="Content" Value="RDP"/>
+                                                <Setter Property="ToolTip" Value="Abrir escritorio remoto"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsLocal}" Value="True">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Value="True">
+                                                        <DataTrigger.Binding>
+                                                            <MultiBinding Converter="{StaticResource RdpConnected}">
+                                                                <Binding Path="Address"/>
+                                                                <Binding Path="Tag" RelativeSource="{RelativeSource AncestorType=ListBox}"/>
+                                                            </MultiBinding>
+                                                        </DataTrigger.Binding>
+                                                        <Setter Property="Content" Value="RDP activo"/>
+                                                        <Setter Property="Foreground" Value="{DynamicResource ConsoleConnectedText}"/>
+                                                        <Setter Property="ToolTip" Value="Volver a la sesión activa"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                </StackPanel>
+                            </Border>
+                        </Expander>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <ScrollViewer Grid.Row="2" MaxHeight="188" VerticalScrollBarVisibility="Auto">
+              <StackPanel Margin="0,8,0,0">
+                    <TextBlock Name="PhysicalHostHint" Text="Un solo servidor físico. Para cambiar el equipo, selecciona Cambiar modalidad." FontSize="11" Foreground="{DynamicResource ConsoleMuted}" Visibility="Collapsed" TextWrapping="Wrap"/>
+
+                    <Button x:Name="RemoveVmButton" IsEnabled="{Binding IsEnabled, ElementName=RefreshButton}" Content="Quitar servidor" Margin="0,0,0,4" ToolTip="Quita el equipo seleccionado del inventario tras confirmar." Click="RemoveHostButton_Click">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource ConsoleButton}">
+                                <Style.Triggers>
+                                    <Trigger Property="IsEnabled" Value="True"><Setter Property="Foreground" Value="{DynamicResource ConsoleDanger}"/></Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+              </StackPanel>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+        <views:OperationalDashboard x:Name="Dashboard" Grid.Column="2" Margin="12,8,0,0"/>
+        <Border x:Name="ServicesWorkspace" Grid.Column="2" Visibility="Collapsed" Background="{DynamicResource ConsoleSurface}" BorderBrush="{DynamicResource ConsoleBorder}" BorderThickness="0" Padding="12,4">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel Grid.Row="0" Grid.ColumnSpan="2">
+
+                <Border BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="0" Padding="0,7,0,5">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Style="{StaticResource ServiceCount}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Total filtrado" ToolTip="Incluye los servicios de las categorías plegadas." Foreground="{DynamicResource ConsoleMuted}"/>
+                                <TextBlock Name="TotalCountText" Text="—" FontWeight="SemiBold" Foreground="{DynamicResource ConsoleText}" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource ServiceCount}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="En ejecución" Foreground="{DynamicResource ConsoleMuted}"/>
+                                <TextBlock Name="RunningCountText" Text="—" FontWeight="SemiBold" Foreground="{DynamicResource ConsoleConnectedText}" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource ServiceCount}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Detenidos" Foreground="{DynamicResource ConsoleMuted}"/>
+                                <TextBlock Name="StoppedCountText" Text="—" FontWeight="SemiBold" Foreground="{DynamicResource ConsoleWarning}" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Servicios" FontFamily="{StaticResource HeadingFont}" FontWeight="SemiBold" FontSize="18"/>
+                            <TextBlock Name="SelectedHostText" Text="Selecciona un equipo" TextWrapping="Wrap" Margin="0,2,6,0" Foreground="{DynamicResource ConsoleAccent}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                </StackPanel>
+
+                <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Visibility="{Binding Visibility, ElementName=RemotePanel}" Name="ProfileHint" TextWrapping="Wrap" Foreground="{DynamicResource ConsoleMuted}" Margin="4,2,4,6"/>
+                <Border Grid.Row="4" Grid.RowSpan="2" Grid.Column="1" Name="RemotePanel" Visibility="Collapsed" Panel.ZIndex="3" HorizontalAlignment="Right">
+                    <Border Width="328" Name="ConnectionPane" Background="{DynamicResource ConsoleExplorer}" Padding="12,9,8,6" BorderThickness="1,0,0,0" BorderBrush="{DynamicResource ConsoleLine}" Visibility="{Binding IsChecked, ElementName=PropertiesToggle, Converter={StaticResource PanelVisibility}}">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Margin="0,0,4,6">
+                                <DockPanel>
+                                    <ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.server}" Foreground="{DynamicResource ConsoleAccent}" Margin="0,0,8,0"/>
+                                    <TextBlock Name="ConnectionHost" Text="{Binding SelectedItem.Name, ElementName=HostsListBox}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                                </DockPanel>
+                                <TextBlock Name="ConnectionAddress" Text="{Binding SelectedItem.Address, ElementName=HostsListBox, StringFormat='{}{0}  ·  HTTPS/5986'}" FontFamily="{StaticResource TechnicalFont}" Foreground="{DynamicResource ConsoleAccent}" FontSize="12" Margin="0,4,0,8"/>
+                                <UniformGrid Columns="2">
+                                    <RadioButton Name="AccessTab" Style="{StaticResource ConnectionTab}" Tag="{StaticResource icon.lock}" Content="Acceso" IsChecked="True" ToolTip="Elige el perfil o usa el acceso manual para el equipo seleccionado."/>
+                                    <RadioButton Name="DiagnosticsTab" Style="{StaticResource ConnectionTab}" Tag="{StaticResource icon.activity}" Content="Diagnóstico" ToolTip="Revisa TLS y WinRM sin iniciar otra consulta."/>
+                                </UniformGrid>
+                            </StackPanel>
+                            <Grid>
+                                <ScrollViewer Name="AccessView" VerticalScrollBarVisibility="Auto" Visibility="{Binding IsChecked, ElementName=AccessTab, Converter={StaticResource PanelVisibility}}">
+                                    <StackPanel Margin="0,2,6,4">
+                                        <Label Content="Perfil de credenciales" Padding="0,2" FontWeight="SemiBold" Target="{Binding ElementName=CredentialProfileBox}" Foreground="{DynamicResource ConsoleText}"/>
+                                        <ComboBox Name="CredentialProfileBox" Margin="0,3,0,6" SelectionChanged="ProfileChanged"
+                                      IsEnabled="{Binding IsEnabled, ElementName=RefreshButton}" VerticalAlignment="Center"
+                                      AutomationProperties.Name="Perfil de credenciales guardado" ToolTip="Selecciona un perfil guardado y confirma su asociación al equipo.">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock TextTrimming="CharacterEllipsis" ToolTip="{Binding}">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="{Binding}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding}" Value=""><Setter Property="Text" Value="Acceso manual"/></DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                                        <StackPanel Name="ManualFields">
+                                            <TextBlock Text="Ambos vacíos usan tu sesión de Windows." Style="{StaticResource ConnectionNote}"/>
+                                            <Label Content="Usuario · DOMINIO\usuario o HOST\usuario" Target="{Binding ElementName=UsernameBox}" Foreground="{DynamicResource ConsoleText}" Padding="0,1"/>
+                                            <TextBox Name="UsernameBox" TextChanged="UsernameBox_TextChanged" ToolTip="DOMINIO\usuario o HOST\usuario" AutomationProperties.Name="Usuario de Windows"/>
+                                            <Label Content="Contraseña" Target="{Binding ElementName=PasswordBox}" Foreground="{DynamicResource ConsoleText}" Padding="0,1"/>
+                                            <PasswordBox Name="PasswordBox" AutomationProperties.Name="Contraseña temporal del equipo"/>
+                                            <TextBlock Text="Solo en memoria para este equipo." Style="{StaticResource ConnectionNote}"/>
+                                        </StackPanel>
+                                        <Button Name="ManageProfilesButton" Content="Gestionar credenciales" Tag="{StaticResource icon.lock}" Click="ManageCredentials_Click" Margin="0,2,0,9" IsEnabled="{Binding IsEnabled, ElementName=RefreshButton}" ToolTip="Abre el editor de perfiles guardados en Windows."/>
+                                        <Border BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="0,1,0,0" Padding="0,8,0,0">
+                                            <DockPanel>
+                                                <TextBox Name="TimeoutBox" DockPanel.Dock="Right" Width="62" MaxLength="3" Text="30" TextAlignment="Center" Margin="8,0,0,0" ToolTip="De 5 a 300 segundos para las consultas remotas de esta ventana."/>
+                                                <Label Content="Espera global (s)" Target="{Binding ElementName=TimeoutBox}" Foreground="{DynamicResource ConsoleText}" Padding="0" VerticalAlignment="Center"/>
+                                            </DockPanel>
+                                        </Border>
+                                        <TextBlock Style="{StaticResource ConnectionNote}" Text="De 5 a 300 s para toda la ventana."/>
+                                    </StackPanel>
+                                </ScrollViewer>
+                                <ScrollViewer Name="DiagnosticsView" VerticalScrollBarVisibility="Auto" Visibility="{Binding IsChecked, ElementName=DiagnosticsTab, Converter={StaticResource PanelVisibility}}">
+                                    <StackPanel Margin="0,3,6,4">
+                                        <Border Style="{StaticResource DiagnosticCard}">
+                                            <StackPanel>
+                                                <TextBlock Text="Identidad del servidor" FontWeight="SemiBold"/>
+                                                <TextBlock Name="TlsDetail" Text="{Binding Text, ElementName=TlsStatusText}" TextWrapping="Wrap" Foreground="{Binding Foreground, ElementName=TlsStatusText}" Margin="0,5,0,0"/>
+                                                <Expander Name="CertificateDetailsPanel" Header="Detalles del certificado" Visibility="Collapsed" Foreground="{DynamicResource ConsoleText}" Margin="0,8,0,0">
+                                                    <TextBox Name="CertificateDetailsText" IsReadOnly="True" FontFamily="{StaticResource TechnicalFont}" FontSize="12" TextWrapping="Wrap" MaxHeight="146" VerticalScrollBarVisibility="Auto" Margin="0,6,0,0"/>
+                                                </Expander>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource DiagnosticCard}">
+                                            <StackPanel>
+                                                <TextBlock Text="Autenticación remota" FontWeight="SemiBold"/>
+                                                <TextBlock Name="WinRmDetail" Text="{Binding Text, ElementName=WinRmStatusText}" TextWrapping="Wrap" Foreground="{Binding Foreground, ElementName=WinRmStatusText}" Margin="0,5,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock Style="{StaticResource ConnectionNote}" Text="Verificar TLS comprueba el certificado. Actualizar servicios comprueba también el acceso por WinRM."/>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+                </Border>
+
+                <Border Grid.Row="3" Grid.ColumnSpan="2" Name="ServiceBar" BorderBrush="{DynamicResource ConsoleLine}" Background="{DynamicResource ConsoleExplorer}" BorderThickness="1" CornerRadius="6" Padding="8,3" Margin="0,2,0,8">
+                    <WrapPanel VerticalAlignment="Center">
+                        <ComboBox AutomationProperties.Name="Grupo de servicios" VerticalAlignment="Center" Name="FilterBox" Width="190" Margin="0,4,8,4" SelectionChanged="FilterBox_SelectionChanged" SelectedIndex="0">
+                            <ComboBoxItem Content="FLIR + Windows Update"/>
+                            <ComboBoxItem Content="Solo FLIR"/>
+                            <ComboBoxItem Content="Solo Windows Update"/>
+                            <ComboBoxItem Content="Todos los servicios"/>
+                        </ComboBox>
+                        <DockPanel Width="226" VerticalAlignment="Center">
+                            <Label Content="Buscar" Target="{Binding ElementName=SearchBox}" Foreground="{DynamicResource ConsoleMuted}" VerticalAlignment="Center" Margin="0,0,3,0"/>
+                            <TextBox Name="SearchBox" AutomationProperties.Name="Buscar servicio" Margin="0,4,12,4" MinHeight="32" TextChanged="SearchBox_TextChanged" ToolTip="Filtrar por nombre o descripción"/>
+                        </DockPanel>
+                        <CheckBox Name="RunningOnlyBox" Content="Solo en ejecución" Foreground="{DynamicResource ConsoleText}" VerticalAlignment="Center" Margin="0,8,14,8"
+                                      Checked="FilterBox_SelectionChanged" Unchecked="FilterBox_SelectionChanged"/>
+                        <WrapPanel VerticalAlignment="Center" IsEnabled="{Binding IsEnabled, ElementName=RefreshButton}">
+                            <ComboBox Name="UpdateActionBox" SelectedIndex="0" MinWidth="180" Margin="0,4,0,4"
+                                      AutomationProperties.Name="Acción para el servicio seleccionado">
+                                <ComboBoxItem Content="Habilitar e iniciar" Tag="{x:Static models:WindowsUpdateAction.EnableAndStart}"/>
+                                <ComboBoxItem Content="Detener y deshabilitar" Tag="{x:Static models:WindowsUpdateAction.StopAndDisable}"/>
+                                <ComboBoxItem Content="Habilitar" Tag="{x:Static models:WindowsUpdateAction.Enable}"/>
+                                <ComboBoxItem Content="Deshabilitar" Tag="{x:Static models:WindowsUpdateAction.Disable}"/>
+                                <ComboBoxItem Content="Iniciar" Tag="{x:Static models:WindowsUpdateAction.Start}"/>
+                                <ComboBoxItem Content="Detener" Tag="{x:Static models:WindowsUpdateAction.Stop}"/>
+                            </ComboBox>
+                            <Button Name="ApplyServiceButton" Content="Aplicar a servicio" Margin="8,4,0,4" Height="32" MinHeight="32"
+                                    IsEnabled="False"
+                                    Click="ApplyUpdateAction_Click" ToolTip="Revisa el servicio y el equipo antes de confirmar."/>
+                        </WrapPanel>
+                    </WrapPanel>
+                </Border>
+
+                <DataGrid Grid.Row="4" Name="ServicesGrid" LoadingRow="ServicesGrid_LoadingRow" Margin="0,0,0,6" AlternationCount="2"
+                          SelectionChanged="ServicesGrid_SelectionChanged" AutomationProperties.Name="Servicios por categoría"
+                          VirtualizingPanel.IsVirtualizingWhenGrouping="True" VirtualizingPanel.ScrollUnit="Pixel">
+                    <DataGrid.GroupStyle>
+                        <GroupStyle ContainerStyle="{StaticResource ServiceCategory}"/>
+                    </DataGrid.GroupStyle>
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="" Width="28">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Ellipse Width="10" Height="10" Fill="{Binding StateBrush}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn ElementStyle="{StaticResource CellLabel}" MinWidth="118" Header="Nombre interno" FontFamily="{StaticResource TechnicalFont}" Binding="{Binding Name}" Width="1.5*"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource CellLabel}" MinWidth="158" Header="Nombre visible" Binding="{Binding DisplayName}" Width="2*"/>
+                        <DataGridTextColumn MinWidth="92" Header="Estado" Binding="{Binding State}" Width="*">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource CellLabel}">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding StateBrush}" Value="{x:Static Brushes.MediumSeaGreen}">
+                                            <Setter Property="Foreground" Value="{DynamicResource ConsoleConnectedText}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding StateBrush}" Value="{x:Static Brushes.Goldenrod}">
+                                            <Setter Property="Foreground" Value="{DynamicResource ConsoleWarning}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding StateBrush}" Value="{x:Static Brushes.Salmon}">
+                                            <Setter Property="Foreground" Value="{DynamicResource ConsoleDanger}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn ElementStyle="{StaticResource CellLabel}" MinWidth="136" Header="Diagnóstico" Binding="{Binding StopDiagnostic}" Width="1.5*"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource CellLabel}" MinWidth="68" Header="Inicio" Binding="{Binding StartMode}" Width="*"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource CellLabel}" MinWidth="112" Header="Grupo" Binding="{Binding Group}" Width="*"/>
+                        <DataGridTextColumn MinWidth="52" Header="PID" Binding="{Binding ProcessId}" Width="60">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontFamily" Value="{StaticResource TechnicalFont}"/>
+                                    <Setter Property="TextAlignment" Value="Right"/>
+                                    <Setter Property="Margin" Value="0,0,8,0"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <ScrollViewer Grid.Row="5" MaxHeight="104" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <ProgressBar Name="LoadingBar" IsIndeterminate="True" Visibility="Collapsed" Height="3" Margin="0,0,0,9"/>
+                    <WrapPanel Margin="0,0,0,4">
+                        <ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.activity}" Foreground="{DynamicResource ConsoleAccent}"/>
+                        <TextBlock Text="Resultados" FontWeight="SemiBold" Margin="6,0,16,0"/>
+                        <Ellipse Name="SelectedServiceIndicator" Fill="LightSlateGray" Width="10" Height="10"
+                                 VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock TextWrapping="Wrap" Name="SelectedServiceStatus" Text="Selecciona un servicio para ver su estado" VerticalAlignment="Center"
+                                   AutomationProperties.LiveSetting="Polite" FontWeight="SemiBold"/>
+                    </WrapPanel>
+                    <TextBlock Name="StatusText" Text="Selecciona un equipo para consultar sus servicios." Foreground="{DynamicResource ConsoleMuted}" FontSize="12" TextWrapping="Wrap"/>
+                    <TextBlock Margin="0,7,0,0" FontSize="11" TextWrapping="Wrap">
+                        <Run Foreground="{DynamicResource ConsoleConnectedText}" Text="● Verde: en ejecución"/>
+                        <Run Foreground="{DynamicResource ConsoleWarning}" Text="  ● Amarillo: detenido o en transición"/>
+                        <Run Foreground="{DynamicResource ConsoleDanger}" Text="  ● Rojo: error del servicio"/>
+                        <Run Foreground="{DynamicResource ConsoleMuted}" Text="  ● Gris: sin estado conocido"/>
+                    </TextBlock>
+                </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+    </Grid>
+    </ScrollViewer>
+    <Border Grid.Row="1" Visibility="{Binding WorkspaceVisibility, ElementName=RemoteDesktops}" Background="{DynamicResource ConsoleExplorer}" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource ConsoleLine}" Padding="12,4">
+        <Grid Name="StatusLayout" SizeChanged="StatusLayout_SizeChanged">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.8*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <DockPanel Name="DestinationStatus" MinHeight="22" Margin="0,0,8,0">
+                <TextBlock Name="ModeLabel" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource ConsoleAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <TextBlock Name="StatusHost" Text="{Binding SelectedItem.Label, ElementName=HostsListBox, TargetNullValue='Sin selección'}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" FontSize="12" VerticalAlignment="Center"/>
+            </DockPanel>
+            <Grid Name="ConnectionStatus" Grid.Column="1" MinHeight="22" Visibility="{Binding Visibility, ElementName=RemotePanel}">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <DockPanel Margin="0,0,10,0">
+                    <ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.shield-check}" Foreground="{Binding Foreground, ElementName=TlsStatusText}" Margin="0,0,5,0"/>
+                    <TextBlock Name="TlsStatusText" Foreground="{DynamicResource ConsoleWarning}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" VerticalAlignment="Center" FontSize="12" AutomationProperties.LiveSetting="Polite"/>
+                </DockPanel>
+                <DockPanel Grid.Column="1" Margin="0,0,8,0">
+                    <ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.activity}" Foreground="{Binding Foreground, ElementName=WinRmStatusText}" Margin="0,0,5,0"/>
+                    <TextBlock Name="WinRmStatusText" Text="WinRM · Pendiente de consulta" Foreground="{DynamicResource ConsoleMuted}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" VerticalAlignment="Center" FontSize="12" AutomationProperties.LiveSetting="Polite"/>
+                </DockPanel>
+            </Grid>
+            <Border Grid.Column="2" BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="1,0,0,0" Padding="10,0,0,0" Visibility="{Binding Visibility, ElementName=ConnectionProfilePanel}">
+                <StackPanel Orientation="Horizontal" ToolTip="Sesiones RDP conectadas, incluidas las minimizadas">
+                    <ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.laptop}" Foreground="{DynamicResource ConsoleMuted}" Margin="0,0,6,0"/>
+                    <TextBlock Name="RdpCount" Text="{Binding ConnectedAddresses.Count, ElementName=RemoteDesktops, FallbackValue=0, TargetNullValue=0}" FontFamily="{StaticResource TechnicalFont}" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+                    <TextBlock Text=" RDP" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource ConsoleMuted}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+    </Grid>
+    <views:RemoteDesktopWorkspace x:Name="RemoteDesktops" Grid.RowSpan="2"/>
+    </Grid>
+</Window>
