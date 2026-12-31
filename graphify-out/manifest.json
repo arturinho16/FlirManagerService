@@ -1,0 +1,770 @@
+{
+  "build.ps1": {
+    "mtime": 1794971928.0,
+    "seen": 1798730583.4466188,
+    "ast_hash": "f1c46a6107a751bdc2d7b09dfb68cb46",
+    "semantic_hash": ""
+  },
+  "scripts/validar_estructura.py": {
+    "mtime": 1794972010.0,
+    "seen": 1798730583.4466257,
+    "ast_hash": "e4e595929a46be754d5162336b865f19",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/App.xaml": {
+    "mtime": 1794971674.0,
+    "seen": 1798730583.4466286,
+    "ast_hash": "fd0997e5b8451ee31a5a6848188e9d88",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/App.xaml.cs": {
+    "mtime": 1798056141.552294,
+    "seen": 1798730583.4466307,
+    "ast_hash": "dd232558e28142eb4c5f9917d65131bb",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/FLIRServiceManager.csproj": {
+    "mtime": 1798588071.3715398,
+    "seen": 1798730583.4466317,
+    "ast_hash": "14c3496b7007944a0ddb858642f87e86",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/FLIRServiceManager.slnx": {
+    "mtime": 1797979799.0625958,
+    "seen": 1798730583.4466326,
+    "ast_hash": "324ab3f1695bb8dda6bf2b538642e71f",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Infrastructure/ConnectionProfileRepository.cs": {
+    "mtime": 1796328686.164258,
+    "seen": 1798730583.446634,
+    "ast_hash": "d5f7222381c5208ee4dd4a590bd5521d",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Infrastructure/CredentialVault.cs": {
+    "mtime": 1796331038.7583117,
+    "seen": 1798730583.4466348,
+    "ast_hash": "fbd1fedd23065c15dc3f2cb54f817276",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Infrastructure/HostRepository.cs": {
+    "mtime": 1796328685.6200254,
+    "seen": 1798730583.4466357,
+    "ast_hash": "cb584eb6c5d1b31e52203be38c765f22",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Infrastructure/PowerShellServiceQuery.cs": {
+    "mtime": 1798041715.8626363,
+    "seen": 1798730583.446637,
+    "ast_hash": "61b63cbd3698278031ed515e0979605d",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Infrastructure/RemoteDesktopClient.cs": {
+    "mtime": 1798588071.3832948,
+    "seen": 1798730583.4466379,
+    "ast_hash": "688b08d04175480e886d3c6e652df9bd",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Infrastructure/RemoteInventoryCsv.cs": {
+    "mtime": 1796323146.8917158,
+    "seen": 1798730583.446639,
+    "ast_hash": "2a1ae6b186494a2e22bb17ea2fcb1b4a",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Infrastructure/ServiceOperationAudit.cs": {
+    "mtime": 1798041715.861635,
+    "seen": 1798730583.4466398,
+    "ast_hash": "4aa8d9047abc353e21c10fc4e7f37209",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Infrastructure/WinRmTlsInspector.cs": {
+    "mtime": 1796319321.0420008,
+    "seen": 1798730583.446641,
+    "ast_hash": "7574a1e1d2afc3fa0f729f5694a08e4c",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/MainWindow.xaml": {
+    "mtime": 1798136139.6722784,
+    "seen": 1798730583.4466417,
+    "ast_hash": "4d7b9a4a0b2ad34e2541ee8016e967e9",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/MainWindow.xaml.cs": {
+    "mtime": 1798136243.6545799,
+    "seen": 1798730583.4466426,
+    "ast_hash": "ac14801dcc40ebc2b72cc7209b1b2275",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Models/ConnectionProfile.cs": {
+    "mtime": 1796328685.904945,
+    "seen": 1798730583.4466434,
+    "ast_hash": "6dad21906ab77bc66a5f961f12a9eee1",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Models/LaunchMode.cs": {
+    "mtime": 1794971674.0,
+    "seen": 1798730583.4466445,
+    "ast_hash": "7bb63651692f5d88680dd0f622de217f",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Models/ManagedHost.cs": {
+    "mtime": 1798056491.5958028,
+    "seen": 1798730583.4466455,
+    "ast_hash": "0c43315132f5bab8a9376c10d3f1afc2",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Models/ServiceRecord.cs": {
+    "mtime": 1796241677.4410336,
+    "seen": 1798730583.4466465,
+    "ast_hash": "b389bda676b80a70a27f193eebdaeaaf",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Models/ServiceSnapshot.cs": {
+    "mtime": 1796317306.3338242,
+    "seen": 1798730583.446648,
+    "ast_hash": "5d066ee6499bf9a85ab92981ffd2bb2f",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Models/WindowsUpdateAction.cs": {
+    "mtime": 1796241677.0643187,
+    "seen": 1798730583.4466486,
+    "ast_hash": "3d3b5d7e8e3580856fe113672c1cf0e0",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Validation/HostValidator.cs": {
+    "mtime": 1794971968.0,
+    "seen": 1798730583.4466498,
+    "ast_hash": "4dad00a7a01798caf9f3a6c62903b15a",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/ConnectionProfilesWindow.xaml": {
+    "mtime": 1797965164.3070245,
+    "seen": 1798730583.446651,
+    "ast_hash": "2376997eba435fb499d7685c844c6ad6",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/ConnectionProfilesWindow.xaml.cs": {
+    "mtime": 1796328723.8505564,
+    "seen": 1798730583.446652,
+    "ast_hash": "6735435236e7f8e43124b95c538ef733",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/ConsoleTheme.xaml": {
+    "mtime": 1798056141.554328,
+    "seen": 1798730583.446653,
+    "ast_hash": "0dd43bef9c8fe4321d4c67458ab9ac25",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/CredentialProfilesWindow.cs": {
+    "mtime": 1798126562.4021373,
+    "seen": 1798730583.4466536,
+    "ast_hash": "42a802ec37d2e3af47b50c4a9d1cbf42",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/Lucide.xaml": {
+    "mtime": 1797971688.9333892,
+    "seen": 1798730583.4466548,
+    "ast_hash": "5091d1fef242bb024c750a7397e864f9",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/OperationPrompt.xaml": {
+    "mtime": 1798588071.3750656,
+    "seen": 1798730583.4466558,
+    "ast_hash": "df29ffc6a59f8f4c9731e09feb4803b1",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/OperationPrompt.xaml.cs": {
+    "mtime": 1798588193.7420025,
+    "seen": 1798730583.4466567,
+    "ast_hash": "91aa223ac1e9d1506e6dbc3335e85aa2",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/OperationalDashboard.xaml": {
+    "mtime": 1798136139.6702747,
+    "seen": 1798730583.4466574,
+    "ast_hash": "39ff8c182aa9fa7ba530dd572f122e24",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/OperationalDashboard.xaml.cs": {
+    "mtime": 1798136139.6692727,
+    "seen": 1798730583.4466584,
+    "ast_hash": "ee0d1d7c18377931a54ccf9d7cac3647",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/RdpConnectedConverter.cs": {
+    "mtime": 1796335328.6218119,
+    "seen": 1798730583.4466593,
+    "ast_hash": "94b10d96fabfad9fd09ee60de9a86b4f",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/RemoteDesktopWorkspace.xaml": {
+    "mtime": 1798136243.6557052,
+    "seen": 1798730583.4466603,
+    "ast_hash": "e9737e5e02d5a93d8972658ec39e46e9",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/RemoteDesktopWorkspace.xaml.cs": {
+    "mtime": 1798588071.3812933,
+    "seen": 1798730583.4466612,
+    "ast_hash": "5016fb6440be8e7cd78a4bcd0ebb3a34",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/ServiceGroupSummary.cs": {
+    "mtime": 1798126118.4022162,
+    "seen": 1798730583.4466622,
+    "ast_hash": "9d5c4c60ceeafdf06b830b19c464bbc5",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/ServiceOverviewWindow.xaml": {
+    "mtime": 1798136403.7903,
+    "seen": 1798730583.446663,
+    "ast_hash": "9f76b498fe751bd8e0d99738abb490a5",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/ServiceOverviewWindow.xaml.cs": {
+    "mtime": 1798136403.7903,
+    "seen": 1798730583.446664,
+    "ast_hash": "b8c54cb20e750176aaaad6cef24df85d",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/StartupWizardWindow.xaml": {
+    "mtime": 1798056578.7168183,
+    "seen": 1798730583.4466653,
+    "ast_hash": "b348ab6586191a61d437e25b04b45efe",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/StartupWizardWindow.xaml.cs": {
+    "mtime": 1798056491.610091,
+    "seen": 1798730583.446666,
+    "ast_hash": "a5512c63542ba01cf49f3d732419ebfc",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Views/WindowLayout.cs": {
+    "mtime": 1798042439.7661684,
+    "seen": 1798730583.446667,
+    "ast_hash": "989150993469bdf14e96d60cba389795",
+    "semantic_hash": ""
+  },
+  "tests/AccionesSimuladas.ps1": {
+    "mtime": 1798041898.814384,
+    "seen": 1798730583.4466677,
+    "ast_hash": "752d42d8c188917c41511f60d1682fb6",
+    "semantic_hash": ""
+  },
+  "tests/DesktopChecks/DesktopChecks.csproj": {
+    "mtime": 1797965246.2233548,
+    "seen": 1798730583.4466689,
+    "ast_hash": "13d5ac5c36fba787e61be5b9ce43ca36",
+    "semantic_hash": ""
+  },
+  "tests/DesktopChecks/Program.cs": {
+    "mtime": 1798588193.7491202,
+    "seen": 1798730583.44667,
+    "ast_hash": "bd42f401f209d1a00e75b3bda48c4d1d",
+    "semantic_hash": ""
+  },
+  "tests/InventoryChecks/InventoryChecks.csproj": {
+    "mtime": 1796328802.7516258,
+    "seen": 1798730583.446671,
+    "ast_hash": "3b94f89d29df04684e1302138a616359",
+    "semantic_hash": ""
+  },
+  "tests/InventoryChecks/Program.cs": {
+    "mtime": 1796328803.0321314,
+    "seen": 1798730583.4466722,
+    "ast_hash": "9fb3ea824b4cbeb76ef58f58c0b1c268",
+    "semantic_hash": ""
+  },
+  "tests/InventoryChecks/WinRmTlsChecks.cs": {
+    "mtime": 1796319345.481247,
+    "seen": 1798730583.4466732,
+    "ast_hash": "0fe0cde2ef80fe28f6521b1704879169",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1798041898.8098612,
+    "seen": 1798730583.4466739,
+    "ast_hash": "e1d1092b24c722fcd4c9fd679d49f150",
+    "semantic_hash": ""
+  },
+  "CHANGELOG.md": {
+    "mtime": 1798588273.353255,
+    "seen": 1798730583.446675,
+    "ast_hash": "a77e47630cbca03db359874720c15b72",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1798588273.3502371,
+    "seen": 1798730583.4466758,
+    "ast_hash": "8af0a8092589d160e30f9cea5a9ea6a2",
+    "semantic_hash": ""
+  },
+  "REGLAS_DEL_PROYECTO.md": {
+    "mtime": 1798588273.344825,
+    "seen": 1798730583.4466767,
+    "ast_hash": "3841a86f5e817c8f08cd6bdcc546c467",
+    "semantic_hash": ""
+  },
+  "docs/ARQUITECTURA.md": {
+    "mtime": 1798588273.367567,
+    "seen": 1798730583.4466777,
+    "ast_hash": "7b214e2022aa16877b5bf540004064d4",
+    "semantic_hash": ""
+  },
+  "docs/Asistente de Inicio.html": {
+    "mtime": 1796337308.0,
+    "seen": 1798730583.4466786,
+    "ast_hash": "5e0aa9c4807769ad41fd7c620ac18c74",
+    "semantic_hash": ""
+  },
+  "docs/CA_PRIVADA_WINRM_HTTPS.md": {
+    "mtime": 1796321271.3630872,
+    "seen": 1798730583.4466796,
+    "ast_hash": "7849f77d9d26b0282e282c64d6cf8230",
+    "semantic_hash": ""
+  },
+  "docs/DESIGN-FLIR-UI.md": {
+    "mtime": 1797971261.510876,
+    "seen": 1798730583.4466803,
+    "ast_hash": "79767b08e689ecab3d94633b4da55370",
+    "semantic_hash": ""
+  },
+  "docs/Dashboard Principal.html": {
+    "mtime": 1796316120.0,
+    "seen": 1798730583.4466813,
+    "ast_hash": "16d1558b1f60b7b90db5947b82cf2fb0",
+    "semantic_hash": ""
+  },
+  "docs/EMICERREMOTE.md": {
+    "mtime": 1796246108.497848,
+    "seen": 1798730583.4466825,
+    "ast_hash": "76e4502ef803c27175b74337bf62d486",
+    "semantic_hash": ""
+  },
+  "docs/FASES.md": {
+    "mtime": 1798588273.369108,
+    "seen": 1798730583.4466834,
+    "ast_hash": "032eb3d294c1480c557cfa9fcb26e8dd",
+    "semantic_hash": ""
+  },
+  "docs/INICIO_CON_CODEX_WINDOWS11.md": {
+    "mtime": 1795014437.0,
+    "seen": 1798730583.4466841,
+    "ast_hash": "2004c598e93907e0ef4d3f45747005e9",
+    "semantic_hash": ""
+  },
+  "docs/PROMPT-CODEX-FLIR-UI.md": {
+    "mtime": 1797971256.1024299,
+    "seen": 1798730583.446685,
+    "ast_hash": "d00eef6df56f8fe7685bfc5de3cf7191",
+    "semantic_hash": ""
+  },
+  "docs/VALIDACION-UI-V1.md": {
+    "mtime": 1798136503.2661035,
+    "seen": 1798730583.4466865,
+    "ast_hash": "f8e9ab2dd3c4f4621a120910b570b882",
+    "semantic_hash": ""
+  },
+  "docs/design.md": {
+    "mtime": 1798588273.3655474,
+    "seen": 1798730583.4466872,
+    "ast_hash": "c2c7233d09cd10e0be44d2ca209a7417",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/code-inicio.html": {
+    "mtime": 1798069108.0,
+    "seen": 1798730583.4466882,
+    "ast_hash": "cedbd9ad45c5215633368223c124ca5a",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/code-principal.html": {
+    "mtime": 1798069396.0,
+    "seen": 1798730583.4466891,
+    "ast_hash": "0ef88a4a8888bf777d5c4f16f02a80a7",
+    "semantic_hash": ""
+  },
+  "tests/PRUEBAS_MANUALES.md": {
+    "mtime": 1798588273.3864157,
+    "seen": 1798730583.4466903,
+    "ast_hash": "822ccc24ab474c63d339526a8e05d5e4",
+    "semantic_hash": ""
+  },
+  "docs/ui-6/consola-claro-1920-125.png": {
+    "mtime": 1797972436.1416714,
+    "seen": 1798730583.446691,
+    "ast_hash": "8c05fc7436c6abb8f688f613c388daa2",
+    "semantic_hash": ""
+  },
+  "docs/ui-6/consola-oscuro-1366-100.png": {
+    "mtime": 1797972433.7913609,
+    "seen": 1798730583.446692,
+    "ast_hash": "10d2ced4e45292b0e0bbdc7de9e4ea80",
+    "semantic_hash": ""
+  },
+  "docs/ui-6/consola-oscuro-1366-150.png": {
+    "mtime": 1797972434.3781402,
+    "seen": 1798730583.446693,
+    "ast_hash": "264ae15ab92030f6497f7b49eaf0749b",
+    "semantic_hash": ""
+  },
+  "docs/ui-6/manual-claro.png": {
+    "mtime": 1797972436.5668173,
+    "seen": 1798730583.446694,
+    "ast_hash": "ba7915812d990cf2fc563312520cfe04",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/screen-inicio.png": {
+    "mtime": 1798069108.0,
+    "seen": 1798730583.4466949,
+    "ast_hash": "5692f094c307699fbb5541b70c2d227b",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/screen-principal.png": {
+    "mtime": 1798069396.0,
+    "seen": 1798730583.4466956,
+    "ast_hash": "f771dbd5512865c9b9774b5e6c80a2df",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.10/incidencias-oscuro.png": {
+    "mtime": 1798136155.5101938,
+    "seen": 1798730583.4466968,
+    "ast_hash": "3dd89f7250eb49a70e3f95083da2d071",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.10/resumen-claro.png": {
+    "mtime": 1798136157.3716497,
+    "seen": 1798730583.4466977,
+    "ast_hash": "03cb11457b8902ab811b86ce528d364f",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.11/confirmacion-claro.png": {
+    "mtime": 1798136256.4212964,
+    "seen": 1798730583.4466984,
+    "ast_hash": "9abb659b9ac676d67a258b40679633bb",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.11/permiso-oscuro.png": {
+    "mtime": 1798136254.7796843,
+    "seen": 1798730583.4466996,
+    "ast_hash": "0d83e46e7a9af85fd9097bb3fc828b2e",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.11/rdp-diagnostico-claro.png": {
+    "mtime": 1798136255.2298508,
+    "seen": 1798730583.4467006,
+    "ast_hash": "b78c1e2aac47f578eadadaea18cb22a8",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.11/sesion-oscuro.png": {
+    "mtime": 1798136253.346673,
+    "seen": 1798730583.4467013,
+    "ast_hash": "32766c287d724485fa462b20d5104d77",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.12/carga.png": {
+    "mtime": 1798136456.596758,
+    "seen": 1798730583.4467022,
+    "ast_hash": "1cb48eb061c707c361cd99285ec8882f",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.12/resumen-compacto-claro.png": {
+    "mtime": 1798136455.6153023,
+    "seen": 1798730583.4467034,
+    "ast_hash": "59b283351e49e7f8562d31cf7d690461",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.12/resumen-compacto-oscuro.png": {
+    "mtime": 1798136453.862373,
+    "seen": 1798730583.4467044,
+    "ast_hash": "e4b31c2f91cf004702ebad45ff047c21",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.4/arbol-claro.png": {
+    "mtime": 1798056661.9338522,
+    "seen": 1798730583.4467053,
+    "ast_hash": "3a9fde97b833b6cde291eafeebccf199",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.4/compacto-oscuro.png": {
+    "mtime": 1798056661.279341,
+    "seen": 1798730583.4467063,
+    "ast_hash": "aa2a1d0592f5d16b4ed0496bbc3fcb35",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.4/plegado-oscuro.png": {
+    "mtime": 1798056658.9188035,
+    "seen": 1798730583.4467072,
+    "ast_hash": "86a30545babbbec0e3397514ad14c179",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.4/sesion-claro.png": {
+    "mtime": 1798056662.142936,
+    "seen": 1798730583.4467082,
+    "ast_hash": "18b67e2ffeebed96847e11fcc7d645ca",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.4/sesion-oscuro.png": {
+    "mtime": 1798056659.0473177,
+    "seen": 1798730583.4467092,
+    "ast_hash": "0db665d6f608f69401999ff28750f2b3",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.5/consola-oscuro-1366-100.png": {
+    "mtime": 1798063114.0737286,
+    "seen": 1798730583.4467103,
+    "ast_hash": "2b000b0df4071065dc8e241830258829",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.5/filas-claro.png": {
+    "mtime": 1798063117.0457036,
+    "seen": 1798730583.4467123,
+    "ast_hash": "c06a41f4273761d1216fbcdcdd699b3a",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.5/propiedades-compactas-oscuro.png": {
+    "mtime": 1798063115.2774954,
+    "seen": 1798730583.446713,
+    "ast_hash": "51613841ac3fe39fe2a2095dd95b9d3c",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.5/sesion-claro.png": {
+    "mtime": 1798063116.729057,
+    "seen": 1798730583.4467142,
+    "ast_hash": "9fe8c7371bb61ca72e10e1eb095be998",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.6/consola-oscuro-1366-100.png": {
+    "mtime": 1798063429.9154859,
+    "seen": 1798730583.446715,
+    "ast_hash": "d330bee661ae93076113e01b0e0322a9",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.6/filas-claro.png": {
+    "mtime": 1798063431.4062858,
+    "seen": 1798730583.446716,
+    "ast_hash": "ac893227d5d538a031e1a6aed840f987",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.6/local-claro.png": {
+    "mtime": 1798063432.022261,
+    "seen": 1798730583.446717,
+    "ast_hash": "615e719291133bb277b160e63e611eea",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.6/panel-oscuro.png": {
+    "mtime": 1798063430.383871,
+    "seen": 1798730583.446718,
+    "ast_hash": "de1f0afea1ec7476c9d4c050f6f7dfd4",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.6/propiedades-compactas-claro.png": {
+    "mtime": 1798063431.9875574,
+    "seen": 1798730583.446719,
+    "ast_hash": "90c3664e9ceb47c5119a9881a2b7c728",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.6/sesion-oscuro.png": {
+    "mtime": 1798063429.6512182,
+    "seen": 1798730583.44672,
+    "ast_hash": "52035c16ccaac0022824b09a1b3937c1",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.7/busqueda-claro.png": {
+    "mtime": 1798125917.2738378,
+    "seen": 1798730583.4467208,
+    "ast_hash": "aaba9b473f7333ff92a765f0ed380da6",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.7/busqueda-oscuro.png": {
+    "mtime": 1798125916.1665266,
+    "seen": 1798730583.4467218,
+    "ast_hash": "b1b581749c355b9a1eadf3e34863761b",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.7/explorador-claro.png": {
+    "mtime": 1798125917.346738,
+    "seen": 1798730583.4467225,
+    "ast_hash": "8b37e4b1f284d7d3918cec755bd8f543",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.7/plegado-oscuro.png": {
+    "mtime": 1798125916.3130023,
+    "seen": 1798730583.4467237,
+    "ast_hash": "10c200f840c250b2790471bacf31c983",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.7/sesion-oscuro.png": {
+    "mtime": 1798125916.3645635,
+    "seen": 1798730583.4467247,
+    "ast_hash": "f73a089116edf3d22f8ac55d0256ad12",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.7/vacio-claro.png": {
+    "mtime": 1798125917.3032637,
+    "seen": 1798730583.4467254,
+    "ast_hash": "f98af277f9c72896ee5227bf14885f5a",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.8/categorias-claro.png": {
+    "mtime": 1798126181.1466625,
+    "seen": 1798730583.4467263,
+    "ast_hash": "d67e86422287026eeb14bfcefdc9caf7",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.8/categorias-oscuro.png": {
+    "mtime": 1798126179.7435057,
+    "seen": 1798730583.4467275,
+    "ast_hash": "85eba89bc842da313cd592a736a587c7",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.8/filas-claro.png": {
+    "mtime": 1798126181.309059,
+    "seen": 1798730583.4467282,
+    "ast_hash": "a960f9192e916edf6e6ca0da89be678e",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.8/orden-oscuro.png": {
+    "mtime": 1798126179.810094,
+    "seen": 1798730583.4467292,
+    "ast_hash": "da499f39051420b3adb90c2011e1c503",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.8/plegar-servicios-claro.png": {
+    "mtime": 1798126181.2504616,
+    "seen": 1798730583.4467301,
+    "ast_hash": "2fc35e6a3c3327d8ba4154e90870eddf",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.9/diagnostico-oscuro.png": {
+    "mtime": 1798126584.1956875,
+    "seen": 1798730583.446731,
+    "ast_hash": "d37c7ef6a2d2c9d0f4c844d7b69d069f",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.9/editor-claro.png": {
+    "mtime": 1798126589.6622932,
+    "seen": 1798730583.446732,
+    "ast_hash": "004fea57ef4000ca7fd9f623993e0acb",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.9/identidad-claro.png": {
+    "mtime": 1798126589.1491585,
+    "seen": 1798730583.446733,
+    "ast_hash": "bb14046fa64289a2ce4dbb6ccff8ced6",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.9/manual-claro.png": {
+    "mtime": 1798126588.6196957,
+    "seen": 1798730583.4467342,
+    "ast_hash": "3b9329cf5374dfb70e9ac8ed6bfef71c",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.9/manual-oscuro.png": {
+    "mtime": 1798126584.0122094,
+    "seen": 1798730583.4467351,
+    "ast_hash": "2cda9cd819238328cec4ed15d904ee84",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.9/propiedades-compactas-claro.png": {
+    "mtime": 1798126589.0510857,
+    "seen": 1798730583.446736,
+    "ast_hash": "f9416f2eb6ac62c996e2a9446a28704a",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.9/sesion-oscuro.png": {
+    "mtime": 1798126581.568839,
+    "seen": 1798730583.446737,
+    "ast_hash": "0ee273d4fae5a2466a208f6df592fec3",
+    "semantic_hash": ""
+  },
+  "docs/ui-v1/validacion-0.6.9/sin-respuesta-oscuro.png": {
+    "mtime": 1798126584.3086762,
+    "seen": 1798730583.446738,
+    "ast_hash": "bfb105f7c3d2aa534938d30e8ccf0871",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Assets/Lucide/activity.svg": {
+    "mtime": 1796682738.4441445,
+    "seen": 1798730583.446739,
+    "ast_hash": "469ad4a3f5d29ec1a4d5ac26644707d8",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Assets/Lucide/clipboard-list.svg": {
+    "mtime": 1796682739.347525,
+    "seen": 1798730583.44674,
+    "ast_hash": "3250802c9c6bda284939b524d01f470a",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Assets/Lucide/download.svg": {
+    "mtime": 1796682741.493868,
+    "seen": 1798730583.4467406,
+    "ast_hash": "b2ca6ec147efb2cb8dc8a66016a9b620",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Assets/Lucide/laptop.svg": {
+    "mtime": 1796682738.1966906,
+    "seen": 1798730583.4467418,
+    "ast_hash": "c45487b86a002e3c83d4e373f80470e7",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Assets/Lucide/layout-dashboard.svg": {
+    "mtime": 1796682736.7339103,
+    "seen": 1798730583.4467428,
+    "ast_hash": "da5f09ce24f5cb8c15f77a43d159d48e",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Assets/Lucide/lock.svg": {
+    "mtime": 1796682739.1204545,
+    "seen": 1798730583.4467437,
+    "ast_hash": "7f09fcbfbbfc58e2c05552cd9f274687",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Assets/Lucide/refresh-cw.svg": {
+    "mtime": 1796682737.583069,
+    "seen": 1798730583.4467447,
+    "ast_hash": "6bc7a29e708e5c65c30be89266c138d2",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Assets/Lucide/search.svg": {
+    "mtime": 1796682740.4962027,
+    "seen": 1798730583.4467456,
+    "ast_hash": "1b3c285b56721b24d6d051e920ddf96c",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Assets/Lucide/server.svg": {
+    "mtime": 1796682736.9364657,
+    "seen": 1798730583.4467466,
+    "ast_hash": "221b3968387a60d1f0b5649c1370eaf3",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Assets/Lucide/settings.svg": {
+    "mtime": 1796682739.6274757,
+    "seen": 1798730583.4467473,
+    "ast_hash": "d7f29a28ec3fbc97c646f509ae2c0eb9",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Assets/Lucide/shield-check.svg": {
+    "mtime": 1796682737.331393,
+    "seen": 1798730583.4467485,
+    "ast_hash": "703ab46441db2e20baa39f4de4f1eafa",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Assets/Lucide/sun.svg": {
+    "mtime": 1796682740.0835338,
+    "seen": 1798730583.4467492,
+    "ast_hash": "6ca8c90935c556c692b295b9aebe88fa",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Assets/Lucide/triangle-alert.svg": {
+    "mtime": 1796682741.3037252,
+    "seen": 1798730583.4467502,
+    "ast_hash": "1fc8ac0182b29c5494e043bccfb15ecc",
+    "semantic_hash": ""
+  },
+  "src/FLIRServiceManager/Assets/Lucide/users.svg": {
+    "mtime": 1796682738.8801231,
+    "seen": 1798730583.446751,
+    "ast_hash": "9d3721ae1a591ab81d11445a94a407b7",
+    "semantic_hash": ""
+  }
+}
