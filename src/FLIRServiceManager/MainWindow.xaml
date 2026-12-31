@@ -689,18 +689,18 @@
                         </DataGridTextColumn>
                     </DataGrid.Columns>
                 </DataGrid>
-                <ScrollViewer Grid.Row="5" MaxHeight="104" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer Grid.Row="5" Background="{DynamicResource ConsoleExplorer}" Padding="9,5" MaxHeight="104" VerticalScrollBarVisibility="Auto">
                 <StackPanel>
                     <ProgressBar Name="LoadingBar" IsIndeterminate="True" Visibility="Collapsed" Height="3" Margin="0,0,0,9"/>
                     <WrapPanel Margin="0,0,0,4">
                         <ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.activity}" Foreground="{DynamicResource ConsoleAccent}"/>
-                        <TextBlock Text="Resultados" FontWeight="SemiBold" Margin="6,0,16,0"/>
+                        <TextBlock Text="Resultados" Foreground="{DynamicResource ConsoleAccent}" FontWeight="SemiBold" Margin="6,0,16,0"/>
                         <Ellipse Name="SelectedServiceIndicator" Fill="LightSlateGray" Width="10" Height="10"
                                  VerticalAlignment="Center" Margin="0,0,6,0"/>
                         <TextBlock TextWrapping="Wrap" Name="SelectedServiceStatus" Text="Selecciona un servicio para ver su estado" VerticalAlignment="Center"
                                    AutomationProperties.LiveSetting="Polite" FontWeight="SemiBold"/>
                     </WrapPanel>
-                    <TextBlock Name="StatusText" Text="Selecciona un equipo para consultar sus servicios." Foreground="{DynamicResource ConsoleMuted}" FontSize="12" TextWrapping="Wrap"/>
+                    <TextBlock Name="StatusText" AutomationProperties.LiveSetting="Polite" Text="Selecciona un equipo para consultar sus servicios." Foreground="{DynamicResource ConsoleMuted}" FontSize="12" TextWrapping="Wrap"/>
                     <TextBlock Margin="0,7,0,0" FontSize="11" TextWrapping="Wrap">
                         <Run Foreground="{DynamicResource ConsoleConnectedText}" Text="● Verde: en ejecución"/>
                         <Run Foreground="{DynamicResource ConsoleWarning}" Text="  ● Amarillo: detenido o en transición"/>

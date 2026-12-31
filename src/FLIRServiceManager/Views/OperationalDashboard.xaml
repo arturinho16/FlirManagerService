@@ -1,7 +1,7 @@
 <UserControl x:Class="FLIRServiceManager.Views.OperationalDashboard"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             FontFamily="Segoe UI Variable, Segoe UI" Foreground="{DynamicResource ConsoleText}">
+             FontFamily="{DynamicResource BodyFont}" Foreground="{DynamicResource ConsoleText}">
     <UserControl.Resources>
         <ResourceDictionary Source="ConsoleTheme.xaml"/>
     </UserControl.Resources>
@@ -10,24 +10,37 @@
             <Border Background="{DynamicResource ConsoleSurface}" BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="0,0,0,1" Padding="0,0,0,12">
                 <DockPanel>
                     <WrapPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
-                        <Button Content="Servicios totales" Style="{StaticResource ConsoleButton}" Click="OpenOverview"/>
-                        <Button Content="Cambiar modalidad" Style="{StaticResource ConsoleButton}" Click="OpenMode"/>
+                        <Button Content="Servicios totales" Tag="{StaticResource icon.clipboard-list}" ToolTip="Abre las lecturas consolidadas del inventario." Style="{StaticResource PrimaryAction}" Click="OpenOverview"/>
+                        <Button ToolTip="Regresa al selector de modalidad." Content="Cambiar modalidad" Style="{StaticResource ConsoleButton}" Click="OpenMode"/>
                     </WrapPanel>
                     <StackPanel>
-                        <TextBlock Text="Dashboard operativo" FontSize="19" FontWeight="SemiBold"/>
-                        <TextBlock x:Name="ContextText" Foreground="{DynamicResource ConsoleMuted}" Margin="0,4,0,0"/>
+                        <TextBlock Text="Panel operativo" TextWrapping="Wrap" FontSize="19" FontWeight="SemiBold"/>
+                        <TextBlock TextWrapping="Wrap" x:Name="ContextText" Foreground="{DynamicResource ConsoleMuted}" Margin="0,4,0,0"/>
                     </StackPanel>
                 </DockPanel>
             </Border>
-            <ItemsControl x:Name="Metrics" Margin="0,16,0,12">
+            <ItemsControl x:Name="Metrics" Margin="0,12,0,2">
                 <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Background="{DynamicResource ConsoleRaised}" BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="1" CornerRadius="2"
-                                Padding="14,12" Margin="0,0,10,10" MinHeight="82">
+                        <Border Background="{DynamicResource ConsoleRaised}" BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="1" CornerRadius="6"
+                                Padding="12,9" Margin="0,0,8,8" MinHeight="72">
                             <StackPanel>
                                 <TextBlock Text="{Binding Label}" Foreground="{DynamicResource ConsoleMuted}" TextWrapping="Wrap" FontWeight="SemiBold"/>
-                                <TextBlock Text="{Binding Value}" Foreground="{Binding Color}" FontSize="20" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                                <TextBlock Text="{Binding Value}" FontSize="23" FontWeight="SemiBold" Margin="0,3,0,0" FontFamily="{DynamicResource TechnicalFont}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource ConsoleAccent}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Color}" Value="Connected"><Setter Property="Foreground" Value="{DynamicResource ConsoleConnectedText}"/></DataTrigger>
+                                                <DataTrigger Binding="{Binding Color}" Value="Danger"><Setter Property="Foreground" Value="{DynamicResource ConsoleDanger}"/></DataTrigger>
+                                                <DataTrigger Binding="{Binding Color}" Value="Warning"><Setter Property="Foreground" Value="{DynamicResource ConsoleWarning}"/></DataTrigger>
+                                                <DataTrigger Binding="{Binding Value}" Value="0"><Setter Property="Foreground" Value="{DynamicResource ConsoleMuted}"/></DataTrigger>
+                                                <DataTrigger Binding="{Binding Value}" Value="—"><Setter Property="Foreground" Value="{DynamicResource ConsoleMuted}"/></DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
                             </StackPanel>
                         </Border>
                     </DataTemplate>
@@ -35,7 +48,7 @@
             </ItemsControl>
             <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
-                <Border Margin="0,0,12,0" Background="{DynamicResource ConsoleRaised}" BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="1" CornerRadius="2" Padding="16">
+                <Border Margin="0,0,12,0" Background="{DynamicResource ConsoleRaised}" BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="1" CornerRadius="6" Padding="16">
                     <StackPanel>
                         <TextBlock Text="Servicios FLIR en ejecución" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap"/>
                         <TextBlock Text="Proporción observada por consulta en esta sesión" Foreground="{DynamicResource ConsoleMuted}" TextWrapping="Wrap" Margin="0,4,0,12"/>
@@ -46,21 +59,21 @@
                                 <DataTemplate>
                                     <StackPanel VerticalAlignment="Bottom" Margin="2,0">
                                         <Border Background="{DynamicResource ConsoleAccent}" Height="{Binding Height}" CornerRadius="4,4,0,0" ToolTip="{Binding Detail}"/>
-                                        <TextBlock Text="{Binding Time}" Foreground="{DynamicResource ConsoleMuted}" FontSize="10" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Time}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Detail}" Foreground="{DynamicResource ConsoleMuted}" FontSize="10" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </StackPanel>
                 </Border>
-                <Border Grid.Column="1" Background="{DynamicResource ConsoleRaised}" BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="1" CornerRadius="2" Padding="16">
+                <Border Grid.Column="1" Background="{DynamicResource ConsoleRaised}" BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="1" CornerRadius="6" Padding="16">
                     <StackPanel>
-                        <TextBlock Text="Incidencias prioritarias" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <TextBlock Text="Incidencias prioritarias" AutomationProperties.LiveSetting="Polite" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap" Margin="0,0,0,10"/>
                         <TextBlock x:Name="IncidentEmpty" Foreground="{DynamicResource ConsoleMuted}" TextWrapping="Wrap"/>
                         <ItemsControl x:Name="Incidents">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Background="{DynamicResource ConsoleSurface}" BorderBrush="{Binding Color}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,6">
+                                    <Border Background="{DynamicResource ConsoleSurface}" BorderBrush="{DynamicResource ConsoleDanger}" BorderThickness="3,0,0,0" CornerRadius="3" Padding="10" Margin="0,0,0,6">
                                         <StackPanel>
                                             <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                             <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource ConsoleMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
@@ -72,9 +85,9 @@
                     </StackPanel>
                 </Border>
             </Grid>
-            <Border Background="{DynamicResource ConsoleRaised}" BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="1" CornerRadius="2" Padding="16" Margin="0,14,0,0">
+            <Border Background="{DynamicResource ConsoleRaised}" BorderBrush="{DynamicResource ConsoleLine}" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,14,0,0">
                 <StackPanel>
-                    <TextBlock Text="Últimas lecturas por servidor" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,8"/>
+                    <TextBlock TextWrapping="Wrap" Text="Últimas lecturas por servidor" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,8"/>
                     <ItemsControl x:Name="Recent">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate><TextBlock Text="{Binding}" Foreground="{DynamicResource ConsoleMuted}" TextWrapping="Wrap" Margin="0,3"/></DataTemplate>

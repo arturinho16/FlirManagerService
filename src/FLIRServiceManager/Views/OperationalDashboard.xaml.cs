@@ -29,12 +29,12 @@ public partial class OperationalDashboard : UserControl
         string Observed(int amount) => readings.Length == 0 ? "—" : amount.ToString();
         Metrics.ItemsSource = new Metric[]
         {
-            new("Servidores registrados", inventory.Length.ToString(), "#60A5FA"),
-            new("Con lectura correcta", readings.Count(r => !failures.Contains(r.Host.Id)).ToString(), "#34D399"),
-            new("Última consulta fallida", inventory.Count(h => failures.Contains(h.Id)).ToString(), "#F87171"),
-            new("Servicios FLIR en ejecución", Observed(running), "#34D399"),
-            new("Servicios FLIR por revisar", Observed(warnings), "#FBBF24"),
-            new("Servicios FLIR con errores", Observed(errors), "#F87171")
+            new("Servidores registrados", inventory.Length.ToString(), "Accent"),
+            new("Con lectura correcta", readings.Count(r => !failures.Contains(r.Host.Id)).ToString(), "Connected"),
+            new("Última consulta fallida", inventory.Count(h => failures.Contains(h.Id)).ToString(), "Danger"),
+            new("Servicios FLIR en ejecución", Observed(running), "Connected"),
+            new("Servicios FLIR por revisar", Observed(warnings), "Warning"),
+            new("Servicios FLIR con errores", Observed(errors), "Danger")
         };
         if (recordSample && services.Length > 0)
         {
@@ -46,16 +46,16 @@ public partial class OperationalDashboard : UserControl
         Samples.Visibility = _history.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
         ChartEmpty.Visibility = _history.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         var incidents = inventory.Where(h => failures.Contains(h.Id))
-            .Select(h => new Incident(h.Name, "Falló la última consulta. Revisa TLS y WinRM en la pestaña del equipo.", "#F87171"))
+            .Select(h => new Incident(h.Name, "Falló la última consulta. Selecciona el equipo y revisa el diagnóstico.", "Danger"))
             .Concat(readings.SelectMany(r => r.Snapshot.Services.Where(s => s.IsFlir && HasFailure(s))
-                .Select(s => new Incident($"{r.Host.Name} · {s.DisplayName}", s.StopDiagnostic, "#F87171"))))
+                .Select(s => new Incident($"{r.Host.Name} · {s.DisplayName}", $"{s.StopDiagnostic} · Lectura del {r.Snapshot.ReadAt:dd/MM HH:mm:ss}", "Danger"))))
             .Take(5).ToArray();
         Incidents.ItemsSource = incidents;
         IncidentEmpty.Text = readings.Length == 0 ? "Pendiente de la primera consulta." : "Sin errores confirmados en las lecturas disponibles.";
         IncidentEmpty.Visibility = incidents.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         Recent.ItemsSource = readings.Length == 0 ? new[] { "Todavía no hay lecturas." }
             : readings.OrderByDescending(r => r.Snapshot.ReadAt).Take(8)
-                .Select(r => $"{r.Host.Name} · {r.Host.Address} · {r.Snapshot.Services.Count} servicios · {r.Snapshot.ReadAt:dd/MM HH:mm:ss}").ToArray();
+                .Select(r => $"{r.Host.Name} · {r.Host.Address} · {r.Snapshot.Services.Count} servicios · {r.Snapshot.ReadAt:dd/MM HH:mm:ss}{(failures.Contains(r.Host.Id) ? " · Lectura anterior" : "")}").ToArray();
     }
 
     private static bool HasFailure(ServiceRecord service) =>

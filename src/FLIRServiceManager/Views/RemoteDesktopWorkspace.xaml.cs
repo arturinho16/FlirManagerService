@@ -58,18 +58,13 @@ public partial class RemoteDesktopWorkspace : UserControl
             return;
         }
 
-        string? profile = host.CredentialProfile;
-        bool reusePassword = false;
-        if (profile is { Length: > 0 })
-        {
-            var answer = MessageBox.Show(Window.GetWindow(this),
-                $"¿Usar la contraseña del perfil «{profile}» para RDP en {host.Label}? Si eliges No, Windows pedirá las credenciales.",
-                "Credenciales de Escritorio remoto", MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.No);
-            if (answer == MessageBoxResult.Cancel) return;
-            reusePassword = answer == MessageBoxResult.Yes;
-        }
-
-        var session = new Session(host);
+        var prompt = OperationPrompt.ForDesktop(host.Label, host.CredentialProfile);
+        prompt.Owner = Window.GetWindow(this);
+        prompt.ShowDialog();
+        if (prompt.Answer == MessageBoxResult.Cancel) return;
+        string? profile = prompt.AllowTls ? null : host.CredentialProfile;
+        bool reusePassword = !prompt.AllowTls && prompt.Answer == MessageBoxResult.Yes;
+        var session = new Session(host) { AllowTls = prompt.AllowTls };
         _sessions.Add(session);
         SelectSession(session);
         // Allow the panel to be measured in the active monitor before activating the native control.
@@ -128,8 +123,13 @@ public partial class RemoteDesktopWorkspace : UserControl
                 if (session == Active) SelectSession(null);
             });
             var size = Viewport();
-            client.Configure(session.Host.Address, user, password, size);
+            client.Configure(session.Host.Address, user, password, size, session.AllowTls);
             client.Connect();
+        }
+        catch (RdpCompatibilityException)
+        {
+            Finish(session, "Compatibilidad TLS no disponible", "Modo TLS no disponible",
+                "El cliente de Windows no admite limitar la conexión a CredSSP y TLS. No se inició la sesión. Usa un cliente compatible o revisa el modo normal.");
         }
         catch (Exception ex) when (IsClientFailure(ex))
         {
@@ -242,7 +242,7 @@ public partial class RemoteDesktopWorkspace : UserControl
         SessionStatus.Text = "RDP · " + session.Status;
         SessionStatus.SetResourceReference(TextBlock.ForegroundProperty,
             session.IsConnected ? "ConsoleConnectedText" : session.Detail != null ? "ConsoleDanger" : "ConsoleMuted");
-        DisconnectButton.ToolTip = session.Ended ? "Cierra esta pestaña sin afectar las otras sesiones."
+        DisconnectButton.ToolTip = session.Ended ? "Cierra el diagnóstico sin afectar las otras sesiones."
             : "Desconecta solo la sesión seleccionada.";
         DisconnectDetails.Text = session.Detail ?? "";
         DisconnectNotice.Visibility = session.Detail is null ? Visibility.Collapsed : Visibility.Visible;
@@ -257,7 +257,7 @@ public partial class RemoteDesktopWorkspace : UserControl
                 "FLIRServiceManager", "rdp-audit");
             Directory.CreateDirectory(directory);
             File.WriteAllText(Path.Combine(directory, $"{Guid.NewGuid():N}.json"),
-                JsonSerializer.Serialize(new { Destino = session.Host.Address, Hora = DateTimeOffset.Now, Resultado = result }));
+                JsonSerializer.Serialize(new { Destino = session.Host.Address, Hora = DateTimeOffset.Now, Resultado = session.AllowTls ? result + " · NLA opcional autorizada" : result }));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -299,6 +299,7 @@ public partial class RemoteDesktopWorkspace : UserControl
         private bool _isConnected;
         public event PropertyChangedEventHandler? PropertyChanged;
         internal ManagedHost Host { get; } = host;
+        internal bool AllowTls { get; init; }
         public string Label => $"{Host.Name} · {Host.Address}";
         public bool IsConnected
         {

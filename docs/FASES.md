@@ -69,3 +69,21 @@ SDK 10.0.404. dotnet build Debug sin advertencias ni errores. DesktopChecks e In
 Propiedades mantiene visibles el nombre, la dirección y el puerto del destino. Acceso reúne perfil, autenticación manual, gestión de credenciales y espera global. Diagnóstico separa la identidad TLS de la autenticación WinRM. La barra inferior muestra el destino, ambos estados y el número de sesiones RDP conectadas.
 
 SDK 10.0.404. dotnet build Debug sin errores ni advertencias. DesktopChecks Debug e InventoryChecks Release aprobados. Se corrigió una selección de pestañas compartida entre ventanas de prueba. Validación con datos ficticios de acceso inicial, perfil ausente, modo local, cambio de equipo, TLS válido, inválido y sin respuesta, WinRM pendiente y recuento RDP simulado. Temas claro y oscuro, consola en 1366 × 768 y 1920 × 1080 al 100, 125 y 150 %. Capturas en ui-v1/validacion-0.6.9. Pendientes teclado interactivo, cambios reales de credenciales y conexiones en laboratorio. Publicación win-x64 autocontenida SHA-256 8C94DBA653C6A0978737D8935678A6F976E5C29E2F3B939D9C23CC2FE49E259B.
+
+## 0.6.10 · UI-V1.7 · Panel y servicios totales
+
+El panel distingue incidencias y lecturas anteriores. El resumen indica el origen de cada lectura. Resultados comunica el estado de la acción.
+
+## 0.6.11 · UI-V1.8 · Sesiones RDP y confirmaciones
+
+Las pestañas distinguen la sesión seleccionada. El diagnóstico explica la desconexión. Las confirmaciones muestran el destino y ofrecen cancelación.
+
+## 0.6.12 · UI-V1.9 · Accesibilidad y rendimiento
+
+El resumen separa nombre y dirección. Los filtros de servicio y ejecución conservan la lista de equipos y su selección.
+
+Compilación, DesktopChecks e InventoryChecks aprobados en las tres entregas. [Evidencia, huellas y pendientes de laboratorio](VALIDACION-UI-V1.md).
+
+## 0.6.13 · L2.4 · Validación local
+
+SDK 10.0.404. Debug y publicación win-x64 correctos. DesktopChecks e InventoryChecks aprobados. Diálogo con y sin perfil en claro y oscuro, 560 × 360 y 490 × 550 con escala simulada 125 % en compatibilidad. El control local admitió ambas configuraciones sin llamar a Connect. No se probaron conexiones reales, producción, DPI físico ni teclado integral. Pendiente AC-38.

@@ -1,10 +1,14 @@
-# FLIR Service Manager — v0.6.9
+# FLIR Service Manager — v0.6.13
 
 Aplicación Windows con consulta local y remota por WinRM HTTPS. La Fase 2 inicial incorpora control individual de Windows Update.
 
+## Escritorio remoto · 0.6.13
+
+Elige RDP en el árbol o Conectar RDP. Confirma el nombre y la IPv4. Para la conexión normal deja la casilla desmarcada y usa Windows o autoriza tu perfil. Si el destino está autorizado para NLA opcional y requiere compatibilidad, marca la casilla y pulsa Conectar con Windows. FLIR no leerá el perfil para ese intento. Se requiere Windows 11 24H2 o posterior con control compatible. Si Windows rechaza la identidad del servidor, revisa el certificado de RDP. No uses la opción para corregir un error de confianza.
+
 ## Consola de administración
 
-Abre artifacts/windows-v0.6.9/FLIR-Service-Manager.exe. Selecciona un equipo del árbol del explorador. En **Propiedades** revisa la autenticación y el tiempo de espera. **Verificar TLS** y **Actualizar servicios** son acciones independientes. Consulta la barra de estado y los detalles en Propiedades. Usa RDP debajo del destino. Consulta la [guía de la consola](docs/design.md) para revisar las fases visuales y sus límites.
+Abre artifacts/windows-v0.6.13/FLIR-Service-Manager.exe. Selecciona un equipo del árbol del explorador. En **Propiedades** revisa la autenticación y el tiempo de espera. **Verificar TLS** y **Actualizar servicios** son acciones independientes. Consulta la barra de estado y los detalles en Propiedades. Usa RDP debajo del destino. Consulta la [guía de la consola](docs/design.md) para revisar las fases visuales y sus límites.
 
 ## Abrir el proyecto con Codex en Windows 11
 
@@ -46,7 +50,7 @@ Si Windows rechaza la identidad del servidor, revisa el certificado que presenta
 - Para compilar: Windows x64 con SDK **.NET 10** (o Visual Studio con herramientas de desarrollo de escritorio .NET).
 - Para ejecutar: Windows 11 x64 o Windows Server 2016, 2019, 2022 o 2025 x64 con escritorio, y Windows PowerShell 5.1. La publicación incluye el runtime de .NET. Consulta los [requisitos de .NET para Windows](https://learn.microsoft.com/dotnet/core/install/windows).
 - Consulta remota: WinRM HTTPS en TCP/5986, certificado emitido por una CA privada de confianza en el cliente, SAN válido para la IPv4 o DNS interno del destino y cuenta autorizada.
-- Escritorio remoto: cliente RDP de Windows (`mstscax.dll`), destino con RDP y NLA habilitados, acceso autorizado a TCP/3389 y certificado RDP de confianza válido para la IPv4 registrada.
+- Escritorio remoto: cliente RDP de Windows (`mstscax.dll`), destino con RDP habilitado y NLA obligatoria por defecto, acceso autorizado a TCP/3389 y certificado RDP de confianza válido para la IPv4 registrada.
 - En modo local no se requiere WinRM para consultar los servicios del propio equipo.
 
 ## Compilación
@@ -179,3 +183,17 @@ Propiedades mantiene visibles el nombre, la dirección y el puerto del destino. 
 Selecciona el equipo y abre **Propiedades → Acceso**. Elige un perfil o usa el acceso manual. Deja ambos campos vacíos para usar tu sesión de Windows. **Gestionar credenciales** abre el editor de perfiles de Windows. La espera de 5 a 300 segundos se aplica a toda la ventana.
 
 Pulsa **Verificar TLS** para comprobar la identidad. Usa **Actualizar servicios** para comprobar también WinRM. En **Diagnóstico** puedes leer los mensajes completos y ver los detalles del certificado cuando estén disponibles.
+
+## 0.6.10 · UI-V1.7 · Panel y servicios totales
+
+El panel distingue incidencias y lecturas anteriores. El resumen indica el origen de cada lectura. Resultados comunica el estado de la acción.
+
+## 0.6.11 · UI-V1.8 · Sesiones RDP y confirmaciones
+
+Las pestañas distinguen la sesión seleccionada. El diagnóstico explica la desconexión. Las confirmaciones muestran el destino y ofrecen cancelación.
+
+## 0.6.12 · UI-V1.9 · Accesibilidad y rendimiento
+
+El resumen separa nombre y dirección. Los filtros de servicio y ejecución conservan la lista de equipos y su selección.
+
+[Pruebas y límites de las tres entregas](docs/VALIDACION-UI-V1.md).

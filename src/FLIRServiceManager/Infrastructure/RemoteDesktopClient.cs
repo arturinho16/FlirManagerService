@@ -3,6 +3,8 @@ using System.Windows.Forms;
 
 namespace FLIRServiceManager.Infrastructure;
 
+internal sealed class RdpCompatibilityException : InvalidOperationException { }
+
 internal sealed class RemoteDesktopClient() : AxHost("8B918B82-7985-4C24-89DF-C33AD2BBFBCD")
 {
     private static readonly Guid EventSource = new("336D5562-EFA8-482E-8CB3-C5C0FC7A7DB6");
@@ -20,8 +22,10 @@ internal sealed class RemoteDesktopClient() : AxHost("8B918B82-7985-4C24-89DF-C3
     private IRdpClient Client => (IRdpClient)NativeControl;
     private IRdpAdvancedSettings Advanced => (IRdpAdvancedSettings)Client.AdvancedSettings7;
 
-    internal void Configure(string address, string? user, string? password, RemoteDesktopSize size)
+    internal void Configure(string address, string? user, string? password, RemoteDesktopSize size, bool allowTls = false)
     {
+        if (allowTls && (user != null || password != null))
+            throw new InvalidOperationException("El modo compatible requiere el diálogo nativo de Windows.");
         // AxHost creates the Windows control on the UI STA once its HWND is available.
         _ = Handle;
         Client.Server = address;
@@ -51,8 +55,8 @@ internal sealed class RemoteDesktopClient() : AxHost("8B918B82-7985-4C24-89DF-C3
         SetNativeBoolean(CredentialPrompt, 19, prompt); // PromptForCredentials
 
         var extended = (IRdpExtendedSettings)NativeControl;
-        // Older Windows clients use the host's NLA policy. Supported clients restrict negotiation to CredSSP.
-        TrySetExtended(extended, "allowed security protocols", "CredSSP");
+        // No reintentar con una lista vacía si el cliente no admite la excepción.
+        ApplyProtocols(allowTls, protocols => TrySetExtended(extended, "allowed security protocols", protocols));
         TrySetExtended(extended, "DesktopScaleFactor", size.DesktopScale);
         TrySetExtended(extended, "DeviceScaleFactor", size.DeviceScale);
         if (!prompt) advanced.ClearTextPassword = password!;
@@ -111,10 +115,18 @@ internal sealed class RemoteDesktopClient() : AxHost("8B918B82-7985-4C24-89DF-C3
         Disconnected?.Invoke(new(reason, extendedReason, description, _authenticationWarning));
     }
 
-    private static void TrySetExtended(IRdpExtendedSettings extended, string name, object value)
+    internal static void ApplyProtocols(bool allowTls, Func<string, bool> set)
     {
-        try { extended.SetProperty(name, ref value); }
-        catch (COMException) { /* The installed Windows client may lack this setting. */ }
+        if (allowTls && !OperatingSystem.IsWindowsVersionAtLeast(10, 0, 26100))
+            throw new RdpCompatibilityException();
+        if (!set(allowTls ? "CredSSP;TLS" : "CredSSP") && allowTls)
+            throw new RdpCompatibilityException();
+    }
+
+    private static bool TrySetExtended(IRdpExtendedSettings extended, string name, object value)
+    {
+        try { extended.SetProperty(name, ref value); return true; }
+        catch (COMException) { return false; }
     }
 
     // These properties are IUnknown-only. Slots are measured in pointers, including the three IUnknown methods.

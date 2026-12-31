@@ -1,3 +1,19 @@
+## 0.6.13 · L2.4 · Compatibilidad RDP
+
+Consentimiento por sesión para destinos con NLA opcional, validación de identidad y solicitud de credenciales por Windows. El modo normal conserva los perfiles. Sin cambios de configuración en destinos.
+
+## 0.6.12 · UI-V1.9 · Accesibilidad y rendimiento
+
+El resumen separa nombre y dirección. Los filtros de servicio y ejecución conservan la lista de equipos y su selección.
+
+## 0.6.11 · UI-V1.8 · Sesiones RDP y confirmaciones
+
+Las pestañas distinguen la sesión seleccionada. El diagnóstico explica la desconexión. Las confirmaciones muestran el destino y ofrecen cancelación.
+
+## 0.6.10 · UI-V1.7 · Panel y servicios totales
+
+El panel distingue incidencias y lecturas anteriores. El resumen indica el origen de cada lectura. Resultados comunica el estado de la acción.
+
 ## 0.6.9 · UI-V1.6 · Propiedades y estado de conexión
 
 Propiedades mantiene visibles el nombre, la dirección y el puerto del destino. Acceso reúne perfil, autenticación manual, gestión de credenciales y espera global. Diagnóstico separa la identidad TLS de la autenticación WinRM. La barra inferior muestra el destino, ambos estados y el número de sesiones RDP conectadas.

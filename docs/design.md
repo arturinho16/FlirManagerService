@@ -544,3 +544,28 @@ Propiedades mantiene visibles el nombre, la dirección y el puerto del destino. 
 Referencia en ui-v1/code-inicio.html y ui-v1/screen-inicio.png. Panel derecho de 328 unidades. Usar ConnectionTab con selección local por ventana, foco visible e iconos Lucide, ConnectionNote para ayuda y DiagnosticCard para los estados completos. Mantener la identidad del equipo por encima del desplazamiento de cada sección. Separar Perfil guardado de Cuenta de Windows en el editor y atenuar Eliminar perfil cuando esté deshabilitado.
 
 En menos de 980 unidades disponibles en StatusLayout, llevar TLS y WinRM a un segundo renglón. Mantener el texto, el color semántico y la ayuda completa. El modo físico omite los indicadores remotos.
+
+## 0.6.10 · UI-V1.7 · Panel y servicios totales
+
+El panel distingue incidencias y lecturas anteriores. El resumen indica el origen de cada lectura. Resultados comunica el estado de la acción.
+
+- **R-071.** Una consulta fallida debe distinguir los datos anteriores de una consulta exitosa.
+- **AC-35.** Comprobar seis indicadores, dos incidencias y seis servicios, uno de lectura anterior. Filtrar por equipo y ejecución.
+
+## 0.6.11 · UI-V1.8 · Sesiones RDP y confirmaciones
+
+Las pestañas distinguen la sesión seleccionada. El diagnóstico explica la desconexión. Las confirmaciones muestran el destino y ofrecen cancelación.
+
+- **R-072.** Usar OperationPrompt para confirmar cambios de modalidad, baja del inventario, perfil, servicio y consentimiento RDP. Usar un perfil exige una decisión explícita.
+- **AC-36.** Alternar dos sesiones simuladas, minimizar y mostrar diagnóstico. Revisar que cancelar sea seguro y que pedir credenciales a Windows sea independiente del perfil.
+
+## 0.6.12 · UI-V1.9 · Accesibilidad y rendimiento
+
+El resumen separa nombre y dirección. Los filtros de servicio y ejecución conservan la lista de equipos y su selección.
+
+- **R-073.** Etiquetar filtros y listas para automatización, conservar foco de teclado y virtualización de filas. Mostrar nombres completos en la ayuda cuando se recorten.
+- **AC-37.** Revisar el resumen a 690 × 420 y 1180 × 680. Comprobar nombres accesibles, selección y resultados con carga sintética.
+
+## L2.4 · Confirmación RDP
+
+OperationPrompt muestra destino, IPv4, puerto, decisión temporal y ayuda al marcar compatibilidad. Mantener la casilla desmarcada al abrir, el foco inicial en Windows y Cancelar disponible. Ocultar Usar perfil y su explicación en compatibilidad. Conservar temas, tipografía, foco y ajuste de líneas. Los demás diálogos no muestran la opción.

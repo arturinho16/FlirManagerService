@@ -139,9 +139,9 @@ public partial class MainWindow : Window
     private void ChangeModeButton_Click(object sender, RoutedEventArgs e)
     {
         if (_serviceChangeInProgress) return;
-        if (RemoteDesktops.HasConnections && MessageBox.Show(this,
+        if (RemoteDesktops.HasConnections && OperationPrompt.Ask(this,
             "Al confirmar el cambio de modalidad se desconectarán las sesiones RDP. ¿Abrir el asistente?",
-            "Cambiar modalidad", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
+            "Cambiar modalidad", "Abrir asistente") != MessageBoxResult.Yes)
             return;
         var wizard = new StartupWizardWindow(_repository) { Owner = this };
         if (wizard.ShowDialog() != true) return;
@@ -405,7 +405,7 @@ public partial class MainWindow : Window
                 "Validación", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
-        if (MessageBox.Show($"¿Eliminar el host {host.Name} del inventario?", "Confirmar", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+        if (OperationPrompt.Ask(this, $"¿Quitar {host.Label} del inventario?", "Quitar servidor", "Quitar servidor") != MessageBoxResult.Yes)
             return;
         int position = _hosts.IndexOf(host);
         Guid? selectedProfileId = CurrentConnectionProfileId;
@@ -550,8 +550,8 @@ public partial class MainWindow : Window
         string? old = host.CredentialProfile;
         if (string.Equals(old ?? "", profile, StringComparison.OrdinalIgnoreCase)) return;
         var change = profile.Length == 0 ? "quitar la asociación" : $"asignar el perfil «{profile}»";
-        if (MessageBox.Show(this, $"¿Quieres {change} para {host.Label} en WinRM y RDP? Se limpiarán los datos manuales. La contraseña permanece en Windows.",
-                "Confirmar perfil del equipo", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
+        if (OperationPrompt.Ask(this, $"¿Quieres {change} para {host.Label} en WinRM y RDP? Se limpiarán los datos manuales. La contraseña permanece en Windows.",
+                "Confirmar perfil del equipo", "Confirmar perfil") != MessageBoxResult.Yes)
         {
             _loadingProfiles = true;
             CredentialProfileBox.SelectedItem = old ?? "";
@@ -644,10 +644,9 @@ public partial class MainWindow : Window
             WindowsUpdateAction.StopAndDisable => "\nSolo se deshabilitará si Windows confirma que quedó detenido.",
             _ => ""
         };
-        if (MessageBox.Show(this, $"{label} el servicio {service.DisplayName} ({service.Name}) en {target}.{detail}\n\n" +
+        if (OperationPrompt.Ask(this, $"{label} el servicio {service.DisplayName} ({service.Name}) en {target}.{detail}\n\n" +
             "Esta operación puede interrumpir aplicaciones que dependen del servicio. ¿Confirmas el cambio?",
-            "Confirmar cambio de servicio", MessageBoxButton.YesNo, MessageBoxImage.Warning,
-            MessageBoxResult.No) != MessageBoxResult.Yes) return;
+            "Confirmar cambio de servicio", "Confirmar cambio") != MessageBoxResult.Yes) return;
 
         if (ReferenceEquals(host, HostsListBox.SelectedItem) && ReferenceEquals(service, ServicesGrid.SelectedItem))
             await RunServiceRequestAsync(action, label, service.Name);

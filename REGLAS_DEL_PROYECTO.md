@@ -182,7 +182,7 @@ El campo histórico `useHttps` se conserva para leer inventarios anteriores. Des
 ## 14. Escritorio remoto integrado
 
 - **R-057 — Sesión RDP:** mostrar un botón **RDP** bajo cada servidor remoto en el árbol. Abrir el escritorio dentro de la misma ventana mediante el cliente RDP nativo de Microsoft y la IPv4 del servidor por TCP/3389. WinRM y RDP tienen configuración y validación independientes.
-- **R-058 — Identidad y credenciales:** exigir autenticación del servidor RDP, habilitar CredSSP y requerir NLA en los destinos. Cuando el cliente admite restringir los protocolos, permitir CredSSP. Reutilizar el nombre de usuario del perfil de credenciales asociado. Leer la contraseña guardada únicamente con confirmación expresa para esa conexión y respetar las políticas de Windows. Usar por defecto el diálogo nativo. La aplicación no habilita RDP ni cambia firewall, GPO o certificados. No guardar credenciales en archivos RDP, argumentos, inventario ni auditoría.
+- **R-058 — Identidad y credenciales:** exigir autenticación del servidor RDP, habilitar CredSSP y requerir NLA por defecto. Solo R-074 permite ampliar los protocolos por sesión. Reutilizar el nombre de usuario del perfil de credenciales asociado. Leer la contraseña guardada únicamente con confirmación expresa para esa conexión y respetar las políticas de Windows. Usar por defecto el diálogo nativo. La aplicación no habilita RDP ni cambia firewall, GPO o certificados. No guardar credenciales en archivos RDP, argumentos, inventario ni auditoría.
 - **R-059 — Tamaño de sesión:** iniciar con las dimensiones del panel en píxeles y la escala de Windows del monitor de origen. Actualizar la resolución al restaurar la pestaña, redimensionar, maximizar o mover entre monitores. Mantener `SmartSizing` para servidores sin ajuste dinámico. Registrar solo destino, hora y resultado de conexión.
 - **R-063 — Pestañas de sesión:** mantener una pestaña RDP por destino conectado en la barra **RDP**. **Minimizar sesión** vuelve al panel de servidores y conserva la conexión. Mostrar en verde la pestaña y el botón **RDP activo** del servidor mientras el cliente confirme que la sesión está conectada. Abrir cualquiera de los dos controles restaura el escritorio. Si el cliente está reconectando, retirar la pestaña hasta que confirme el restablecimiento. **Desconectar** cierra la pestaña de esa sesión, vuelve al panel de servidores y conserva las demás sesiones. Al cerrar la aplicación, liberar las conexiones.
 - **R-064 — Diagnóstico RDP:** ante una desconexión inesperada, retirar la pestaña y conservar el diagnóstico accesible desde el árbol para mostrar la etapa alcanzada, el código nativo y su detalle cuando exista. Si Windows mostró un aviso de autenticación, indicar las comprobaciones de confianza e identidad del certificado en TCP/3389. Preparar y verificar el certificado del listener RDP por separado de WinRM. El servidor decide si reconecta la sesión de ese usuario conforme a su política de sesiones.
@@ -257,3 +257,29 @@ Propiedades mantiene visibles el nombre, la dirección y el puerto del destino. 
 
 - **R-070 — Propiedades.** Las pestañas solo cambian la vista. Conservar la asociación de perfil por equipo, las confirmaciones y la espera global. El acceso manual utiliza PasswordBox y conserva la limpieza al cambiar de cuenta o destino. El panel y la barra comparten los resultados de cada protocolo. Eliminar detalles anteriores al cambiar de destino o recibir una comprobación sin certificado. El contador RDP incluye sesiones minimizadas conectadas.
 - **AC-34 — Estados.** Verificar acceso inicial, perfil ausente, modo físico, TLS pendiente, válido, inválido y sin respuesta, cambio de equipo, WinRM independiente y contador RDP con cero y dos sesiones. Comprobar distribución compacta, temas y escalas. La navegación por sí sola no inicia consultas ni guarda credenciales.
+
+## 0.6.10 · UI-V1.7 · Panel y servicios totales
+
+El panel distingue incidencias y lecturas anteriores. El resumen indica el origen de cada lectura. Resultados comunica el estado de la acción.
+
+- **R-071.** Una consulta fallida debe distinguir los datos anteriores de una consulta exitosa.
+- **AC-35.** Comprobar seis indicadores, dos incidencias y seis servicios, uno de lectura anterior. Filtrar por equipo y ejecución.
+
+## 0.6.11 · UI-V1.8 · Sesiones RDP y confirmaciones
+
+Las pestañas distinguen la sesión seleccionada. El diagnóstico explica la desconexión. Las confirmaciones muestran el destino y ofrecen cancelación.
+
+- **R-072.** Usar OperationPrompt para confirmar cambios de modalidad, baja del inventario, perfil, servicio y consentimiento RDP. Usar un perfil exige una decisión explícita.
+- **AC-36.** Alternar dos sesiones simuladas, minimizar y mostrar diagnóstico. Revisar que cancelar sea seguro y que pedir credenciales a Windows sea independiente del perfil.
+
+## 0.6.12 · UI-V1.9 · Accesibilidad y rendimiento
+
+El resumen separa nombre y dirección. Los filtros de servicio y ejecución conservan la lista de equipos y su selección.
+
+- **R-073.** Etiquetar filtros y listas para automatización, conservar foco de teclado y virtualización de filas. Mostrar nombres completos en la ayuda cuando se recorten.
+- **AC-37.** Revisar el resumen a 690 × 420 y 1180 × 680. Comprobar nombres accesibles, selección y resultados con carga sintética.
+
+## 0.6.13 · L2.4 · Compatibilidad RDP
+
+- **R-074.** Solo para un destino autorizado, permitir CredSSP y TLS con consentimiento explícito por sesión. El modo normal conserva CredSSP. Comprobar autenticación del servidor en ambos modos. En compatibilidad exigir cliente compatible con la lista restringida, pedir credenciales mediante Windows, omitir la lectura del perfil de FLIR y registrar el modo autorizado en el resultado local. No guardar la elección, cambiar el servidor, omitir avisos ni reintentar automáticamente con otros protocolos.
+- **AC-38.** Pruebas locales aprobadas de configuración, diálogo y bloqueo ante rechazo del cliente. Pendiente abrir sesiones reales con y sin exigencia de NLA en laboratorio, comprobar rechazo de identidad inválida y aislamiento de perfiles y pestañas. La autorización del modo no acredita el protocolo negociado.

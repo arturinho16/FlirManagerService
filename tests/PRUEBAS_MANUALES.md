@@ -128,3 +128,24 @@ Propiedades mantiene visibles el nombre, la dirección y el puerto del destino. 
 1. En ambos temas abrir Propiedades con teclado, alternar Acceso y Diagnóstico, revisar el foco y los mensajes completos con desplazamiento en escala de 150 %.
 2. En laboratorio comprobar que los campos manuales se limpien al cambiar de destino y la contraseña al cambiar de usuario. Comprobar cancelación de asociación y protección de perfiles vinculados.
 3. Con autorización y destinos de laboratorio, validar TLS sin autenticación, consultar WinRM y minimizar dos escritorios. Verificar cada indicador y la limpieza de los datos anteriores.
+
+## 0.6.10 · UI-V1.7 · Panel y servicios totales
+
+El panel distingue incidencias y lecturas anteriores. El resumen indica el origen de cada lectura. Resultados comunica el estado de la acción.
+
+## 0.6.11 · UI-V1.8 · Sesiones RDP y confirmaciones
+
+Las pestañas distinguen la sesión seleccionada. El diagnóstico explica la desconexión. Las confirmaciones muestran el destino y ofrecen cancelación.
+
+## 0.6.12 · UI-V1.9 · Accesibilidad y rendimiento
+
+El resumen separa nombre y dirección. Los filtros de servicio y ejecución conservan la lista de equipos y su selección.
+
+En laboratorio aislado, simular una consulta fallida tras una lectura válida. Revisar el origen anterior y filtrar sin perder la selección. Usar teclado y lector de pantalla. Cancelar con Esc cada confirmación y verificar que nada se ejecute. Con dos sesiones RDP autorizadas, probar pedir credenciales, minimizar, alternar y desconectar una sin afectar la otra. Registrar DPI y tema.
+
+## AC-38 · L2.4 · Solo laboratorio autorizado
+
+1. Con un equipo que exige NLA, comprobar el modo normal, cancelar y reabrir. Usar un perfil de laboratorio solo con permiso explícito.
+2. En un equipo con TLS de confianza y NLA opcional, marcar la excepción, comprobar que se oculta el perfil y elegir Conectar con Windows. Validar una sesión y el registro local. La aceptación del diálogo no demuestra el protocolo utilizado.
+3. Cerrar y volver a abrir. Verificar que la elección no persiste y el otro destino sigue en su modo. Comprobar Tab, Espacio y Esc en ambos temas.
+4. Con un certificado de laboratorio incorrecto o cliente incompatible, confirmar bloqueo sin sesión activa, reintento ni transferencia del perfil. No intervenir en servidores productivos.

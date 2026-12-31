@@ -47,7 +47,10 @@ public partial class ServiceOverviewWindow : Window
     private void FilterChanged(object sender, RoutedEventArgs e)
     {
         if (!_updating && HostList is not null && GroupFilter is not null && ServiceFilter is not null && Rows is not null)
-            UpdateHosts();
+        {
+            if (sender == ServiceFilter || sender == RunningOnly) ShowRows();
+            else UpdateHosts();
+        }
     }
 
     private void UpdateHosts()
@@ -84,7 +87,7 @@ public partial class ServiceOverviewWindow : Window
             return snapshot.Services.Where(s => (RunningOnly.IsChecked != true ||
                 s.State.Equals("Running", StringComparison.OrdinalIgnoreCase)) &&
                 (Matches(s.Name, term) || Matches(s.DisplayName, term)))
-                .Select(s => new OverviewRow(h.Name, h.Address, h.Group, h.Municipality, s, snapshot.ReadAt));
+                .Select(s => new OverviewRow(h.Name, h.Address, h.Group, h.Municipality, s, snapshot.ReadAt, _failedReads.Contains(h.Id)));
         }).ToArray();
         Rows.ItemsSource = rows;
         Summary.Text = $"{rows.Length} servicios visibles · {observed}/{hosts.Length} equipos con lectura";
@@ -146,7 +149,7 @@ public partial class ServiceOverviewWindow : Window
             }
             ShowRows();
             if (failures.Count > 0)
-                Summary.Text += $" · No se actualizaron {failures.Count}: {string.Join(", ", failures)}. Revisa su conexión o perfil en la pestaña del equipo.";
+                Summary.Text += $" · No se actualizaron {failures.Count}: {string.Join(", ", failures)}. Revisa su conexión o perfil en Propiedades del equipo.";
         }
         finally
         {
@@ -163,5 +166,5 @@ public partial class ServiceOverviewWindow : Window
     }
 
     public sealed record OverviewRow(string Host, string Address, string Group, string Municipality,
-        ServiceRecord Service, DateTime ReadAt);
+        ServiceRecord Service, DateTime ReadAt, bool Previous);
 }

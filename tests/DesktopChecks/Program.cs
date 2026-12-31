@@ -14,6 +14,21 @@ internal static class DesktopChecks
     public static void Main()
     {
         var app = new App();
+        string? protocols = null;
+        RemoteDesktopClient.ApplyProtocols(false, value => { protocols = value; return true; });
+        if (protocols != "CredSSP") throw new Exception("Cambió el modo RDP normal.");
+        if (OperatingSystem.IsWindowsVersionAtLeast(10,0,26100))
+        {
+            RemoteDesktopClient.ApplyProtocols(true, value => { protocols = value; return true; });
+            if (protocols != "CredSSP;TLS") throw new Exception("Lista de protocolos incorrecta.");
+        }
+        int attempts = 0;
+        try
+        {
+            RemoteDesktopClient.ApplyProtocols(true, _ => { attempts++; return false; });
+            throw new Exception("Cliente incompatible aceptado.");
+        }
+        catch (RdpCompatibilityException) when (attempts <= 1) { }
 
         var folder = Directory.CreateTempSubdirectory("flir-ui-").FullName;
         var inventory = new HostRepository(folder);
@@ -125,12 +140,27 @@ internal static class DesktopChecks
             if (rdp.SessionTabs.Items.Count != 2 || window.HostsListBox.Items.Count != 1) throw new Exception("Búsqueda alteró sesiones.");
             window.HostSearch.Clear();
             rdp.SessionTabs.SelectedIndex = 1;
+            Render(window, 1280, 720, "escritorio-" + theme);
+            if (!rdp.TargetText.Text.Contains(hosts[1].Address)) throw new Exception("Destino RDP incorrecto.");
             rdp.SessionTabs.SelectedIndex = 0;
             SecondOnline(false);
             sessions.Remove(second);
             if (rdp.SessionTabs.SelectedItem != session) throw new Exception("Se perdió la sesión activa.");
             rdp.SessionTabs.SelectedIndex = 0;
             if (rdp.WorkspaceVisibility != Visibility.Hidden) throw new Exception("Sesión oculta.");
+            rdp.MinimizeButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            if (rdp.WorkspaceVisibility != Visibility.Visible || rdp.SessionTabs.Items.Count != 1)
+                throw new Exception("Minimizar modificó la sesión.");
+            rdp.SessionTabs.SelectedIndex = 0;
+            Online(false);
+            sessionType.GetProperty("Detail", hidden)!.SetValue(session, "No se pudo verificar el certificado del equipo de laboratorio.");
+            sessionType.GetProperty("Ended", hidden)!.SetValue(session, true);
+            rdp.GetType().GetMethod("UpdateStatus", hidden)!.Invoke(rdp, new object[]{session});
+            Render(window, 1024, 680, "rdp-diagnostico-" + theme);
+            if (rdp.DisconnectNotice.Visibility != Visibility.Visible || rdp.SessionTabs.Items.Count != 0 ||
+                !Equals(rdp.DisconnectButton.Content, "Cerrar diagnóstico")) throw new Exception("Diagnóstico de desconexión.");
+            sessionType.GetProperty("Detail", hidden)!.SetValue(session, null);
+            sessionType.GetProperty("Ended", hidden)!.SetValue(session, false);
             rdp.GetType().GetMethod("SelectSession",hidden)!.Invoke(rdp,new object?[]{null});
             Online(false);
             Online(true);
@@ -224,6 +254,35 @@ internal static class DesktopChecks
             }
             window.DashboardNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Render(window, 1366, 768, "panel-" + theme);
+            var readings = new Dictionary<Guid, ServiceSnapshot> {
+                [hosts[0].Id] = new(rows, DateTime.Now),
+                [hosts[1].Id] = new([new ServiceRecord { Name = "DVTelTest", DisplayName = "FLIR de laboratorio", State = "Stopped", ExitCode = 5 }], DateTime.Now.AddMinutes(-5))
+            };
+            var failures = new HashSet<Guid> { hosts[1].Id };
+            window.Dashboard.Display(hosts, readings, failures, true);
+            Render(window, 1366, 768, "incidencias-" + theme);
+            if (window.Dashboard.Incidents.Items.Count != 2 || window.Dashboard.Metrics.Items.Count != 6 ||
+                !window.Dashboard.Recent.Items.Cast<string>().Any(t => t.Contains("Lectura anterior"))) throw new Exception("Panel sin incidencias.");
+            var overview = new ServiceOverviewWindow(hosts, readings, failures, () => throw new Exception("Escritura no prevista."));
+            Render(overview, 1180, 680, "resumen-" + theme);
+            if (overview.Rows.Items.Count != 6 || overview.Rows.Items.Cast<ServiceOverviewWindow.OverviewRow>().Count(r => r.Previous) != 1)
+                throw new Exception("Lectura anterior no identificada.");
+            Render(overview, 690, 420, "resumen-compacto-" + theme);
+            foreach (var control in new Control[] { overview.HostFilter, overview.GroupFilter, overview.ServiceFilter, overview.HostList, overview.Rows })
+                if (!control.Focusable || string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(control)))
+                    throw new Exception("Falta foco o nombre accesible en el resumen.");
+            overview.HostList.SelectedItem = hosts[1];
+            var source = overview.HostList.ItemsSource;
+            overview.ServiceFilter.Text = "DVTelTest";
+            if (overview.Rows.Items.Count != 1 || overview.HostList.SelectedItem != hosts[1] || source != overview.HostList.ItemsSource)
+                throw new Exception("La búsqueda reconstruyó la lista o perdió el equipo.");
+            overview.ServiceFilter.Clear();
+            overview.HostList.UnselectAll();
+            overview.RunningOnly.IsChecked = true;
+            if (overview.Rows.Items.Count != 1) throw new Exception("Filtro de ejecución.");
+            overview.HostFilter.Text = hosts[1].Address;
+            if (overview.Rows.Items.Count != 0) throw new Exception("Filtro de servidor.");
+            overview.Close();
             if (window.ServiceTools.Visibility != Visibility.Collapsed || window.ConnectionTools.Visibility != Visibility.Collapsed ||
                 window.ViewTools.Visibility != Visibility.Visible) throw new Exception("Herramientas fuera de contexto en el panel.");
             window.ServersNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -292,11 +351,59 @@ internal static class DesktopChecks
             wizard.PhysicalModeRadio.IsChecked = true;
             Render(wizard, 1080, 680, "fisico-" + theme);
             wizard.VirtualModeRadio.IsChecked = true;
+            var consent = new OperationPrompt("Credenciales de Escritorio remoto", "¿Usar el perfil de laboratorio para el equipo de prueba?", "Usar perfil", true);
+            var warning = new OperationPrompt("Confirmar cambio de servicio", "Equipo de laboratorio · Servicio de prueba. Esta operación puede interrumpir aplicaciones que dependen del servicio.", "Confirmar cambio");
+            Render(consent, 560, 230, "permiso-" + theme);
+            Render(warning, 420, 300, "confirmacion-" + theme);
+            if (!consent.WindowsAction.IsDefault || !warning.CancelAction.IsDefault || consent.AcceptAction.IsDefault ||
+                warning.AcceptAction.IsDefault || warning.WindowsAction.Visibility != Visibility.Collapsed ||
+                consent.Answer != MessageBoxResult.Cancel || warning.Answer != MessageBoxResult.Cancel)
+                throw new Exception("Confirmación insegura.");
+            consent.Close();
+            foreach (bool saved in new[] { false, true })
+            {
+                var dialog = OperationPrompt.ForDesktop("Servidor de laboratorio · 192.0.2.15", saved ? "Perfil prueba" : null);
+                if (dialog.AllowTls || dialog.Answer != MessageBoxResult.Cancel || !dialog.WindowsAction.IsDefault ||
+                    dialog.AcceptAction.Visibility != (saved ? Visibility.Visible : Visibility.Collapsed))
+                    throw new Exception("Consentimiento inicial incorrecto.");
+                Render(dialog, 560, 360, $"rdp-normal-{saved}-{theme}");
+                dialog.OptionalNla.IsChecked = true;
+                Render(dialog, 490, 550, $"rdp-compatible-{saved}-{theme}", 1.25);
+                if (dialog.AcceptAction.IsEnabled || dialog.AcceptAction.Visibility != Visibility.Collapsed ||
+                    dialog.Description.Text.Contains("Perfil prueba") || !dialog.AllowTls || dialog.CompatibilityHint.ActualHeight <= 0 ||
+                    dialog.OptionalNla.ActualHeight <= 0 || dialog.WindowsAction.ActualWidth <= 0)
+                    throw new Exception("El modo compatible no aisló las credenciales.");
+                dialog.OptionalNla.IsChecked = false;
+                if (dialog.AcceptAction.IsEnabled != saved || dialog.AllowTls) throw new Exception("Modo normal no restaurado.");
+                dialog.Close();
+            }
+            warning.Close();
             Render(editor, 760, 640, "editor-" + theme);
             Render(editor, 490, 315, "editor-minimo-" + theme);
         }
         if (inventory.Load(mode)[1].CredentialProfile != hosts[1].CredentialProfile)
             throw new Exception("Cambió la referencia almacenada.");
+        var large = new HostRepository(Directory.CreateTempSubdirectory("flir-bench-").FullName);
+        large.Save(mode, Enumerable.Range(1, 120).Select(i => new ManagedHost
+            { Name = $"Laboratorio {i:D3}", Address = $"192.0.2.{i}" }).ToArray());
+        var bench = new MainWindow(mode, large, groups);
+        bench.HostsListBox.SelectedIndex = 0;
+        bench.FilterBox.SelectedIndex = 3;
+        var samples = Enumerable.Range(0, 1000).Select(i => new ServiceRecord
+            { Name = $"DVTelLab{i:D4}", DisplayName = "FLIR de laboratorio", State = "Running" }).ToArray();
+        typeof(MainWindow).GetField("_allServices", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.SetValue(bench, samples);
+        var timer = System.Diagnostics.Stopwatch.StartNew();
+        for (int i = 0; i < 20; i++)
+        {
+            bench.SearchBox.Text = i % 2 == 0 ? "DVTelLab000" : "";
+            if (bench.ServicesGrid.Items.Count != (i % 2 == 0 ? 10 : 1000)) throw new Exception("Filtro de carga.");
+        }
+        timer.Stop();
+        Render(bench, 1366, 768, "carga");
+        int visible = Descendants(bench.ServicesGrid).OfType<DataGridRow>().Count();
+        Console.WriteLine($"20 filtros en {timer.ElapsedMilliseconds} ms. Equipos {bench.HostsListBox.Items.Count}. Filas creadas {visible}/1000.");
+        if (bench.HostsListBox.Items.Count != 120 || visible < 1 || visible >= 1000) throw new Exception("Carga o virtualización.");
+        bench.Close();
         Console.WriteLine("Vistas de prueba en " + folder);
         if (Environment.GetCommandLineArgs().Contains("--lectura-local"))
         {

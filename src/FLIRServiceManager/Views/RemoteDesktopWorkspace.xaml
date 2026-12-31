@@ -11,13 +11,13 @@
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
         <Grid x:Name="DesktopPanel" Grid.Row="1" Visibility="Collapsed" Background="{DynamicResource ConsoleBackground}">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-            <DockPanel Margin="10,4,8,4" LastChildFill="True">
+            <DockPanel Background="{DynamicResource ConsoleExplorer}" Margin="8,4" LastChildFill="True">
                 <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Center">
-                    <Button Content="Minimizar sesión" ToolTip="Vuelve a servicios y conserva la sesión RDP activa." Click="Minimize_Click"/>
-                    <Button x:Name="DisconnectButton" Content="Desconectar" ToolTip="Desconecta solo la pestaña RDP seleccionada." Click="Disconnect_Click"/>
+                    <Button x:Name="MinimizeButton" Tag="{StaticResource icon.layout-dashboard}" Content="Minimizar sesión" ToolTip="Vuelve a servicios y conserva la sesión RDP activa." Click="Minimize_Click"/>
+                    <Button x:Name="DisconnectButton" BorderBrush="{DynamicResource ConsoleDanger}" Content="Desconectar" ToolTip="Desconecta solo la pestaña RDP seleccionada." Click="Disconnect_Click"/>
                 </WrapPanel>
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock x:Name="TargetText" FontWeight="SemiBold" Foreground="{DynamicResource ConsoleText}" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="TargetText" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource ConsoleText}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                     <TextBlock x:Name="SessionStatus" Foreground="{DynamicResource ConsoleAccent}" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"
                                AutomationProperties.LiveSetting="Polite"/>
                 </StackPanel>
@@ -27,9 +27,15 @@
                           Background="{DynamicResource ConsoleBackground}">
                 <Border MaxWidth="700" Padding="20" Margin="18" VerticalAlignment="Center" CornerRadius="8"
                         Background="{DynamicResource ConsoleSurface}" BorderBrush="{DynamicResource ConsoleBorder}" BorderThickness="1">
+                    <StackPanel>
+                    <DockPanel Margin="0,0,0,10">
+                        <ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.triangle-alert}" Foreground="{DynamicResource ConsoleWarning}" Margin="0,0,9,0"/>
+                        <TextBlock Text="Diagnóstico de escritorio remoto" FontWeight="SemiBold" FontSize="17" TextWrapping="Wrap"/>
+                    </DockPanel>
                     <TextBox x:Name="DisconnectDetails" Foreground="{DynamicResource ConsoleText}" Background="Transparent"
                              IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" FontSize="14"
                              AutomationProperties.Name="Diagnóstico de Escritorio remoto"/>
+                    </StackPanel>
                 </Border>
             </ScrollViewer>
         </Grid>
@@ -48,8 +54,8 @@
                     <DataTemplate>
                         <StackPanel Orientation="Horizontal">
                             <ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.laptop}" Foreground="{DynamicResource ConsoleConnectedText}" Margin="0,0,8,0"/>
-                            <TextBlock Text="{Binding Label}"/>
-                            <TextBlock Text="Activa" Margin="8,0,0,0" FontWeight="SemiBold">
+                            <TextBlock Text="{Binding Label}" MaxWidth="230" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                            <TextBlock Text="Activa" VerticalAlignment="Center" Margin="8,0,0,0" FontWeight="SemiBold">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
                                         <Setter Property="Visibility" Value="Collapsed"/>
@@ -66,7 +72,8 @@
                 </ListBox.ItemTemplate>
                 <ListBox.ItemContainerStyle>
                     <Style TargetType="ListBoxItem">
-                        <Setter Property="Padding" Value="12,6"/>
+                        <Setter Property="Padding" Value="10,6"/>
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Label}"/>
                         <Setter Property="Background" Value="{DynamicResource ConsoleRaised}"/>
                         <Setter Property="BorderBrush" Value="{DynamicResource ConsoleBorder}"/>
                         <Setter Property="Margin" Value="0,2,4,2"/>
@@ -82,6 +89,8 @@
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsSelected" Value="True">
                                             <Setter TargetName="Tab" Property="BorderThickness" Value="1,1,1,3"/>
+                                            <Setter TargetName="Tab" Property="BorderBrush" Value="{DynamicResource ConsoleAccent}"/>
+                                            <Setter TargetName="Tab" Property="Background" Value="{DynamicResource ConsoleHover}"/>
                                         </Trigger>
                                         <Trigger Property="IsKeyboardFocused" Value="True">
                                             <Setter TargetName="Tab" Property="BorderBrush" Value="{DynamicResource ConsoleAccent}"/>

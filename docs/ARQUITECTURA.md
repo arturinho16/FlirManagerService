@@ -123,3 +123,11 @@ ApplyFilter conserva la lista priorizada y crea una ListCollectionView agrupada 
 Propiedades mantiene visibles el nombre, la dirección y el puerto del destino. Acceso reúne perfil, autenticación manual, gestión de credenciales y espera global. Diagnóstico separa la identidad TLS de la autenticación WinRM. La barra inferior muestra el destino, ambos estados y el número de sesiones RDP conectadas.
 
 Los controles de diagnóstico enlazan Text y Foreground a los indicadores TLS y WinRM. RdpCount usa ConnectedAddresses del cliente de escritorio. Los cambios de pestaña no crean clientes ni duplican llamadas. El editor sigue usando CredentialVault con las mismas confirmaciones y restricciones de eliminación.
+
+## UI-V1.7 a UI-V1.9
+
+OperationalDashboard y ServiceOverviewWindow distinguen la lectura anterior. ServiceOverviewWindow actualiza solo las filas al filtrar servicios. OperationPrompt centraliza confirmaciones y conserva las respuestas Yes, No y Cancel de los llamadores. RemoteDesktopWorkspace mantiene el control de sesiones. Los transportes y la persistencia de credenciales se mantienen independientes de la presentación.
+
+## L2.4 · Cliente RDP integrado
+
+RemoteDesktopWorkspace conserva la autorización en la sesión. OperationPrompt permite optar por compatibilidad. RemoteDesktopClient mantiene AuthenticationLevel 1 y CredSSP habilitado, exige la restricción CredSSP;TLS para esa excepción y bloquea credenciales proporcionadas por FLIR en ese modo. El control elige el protocolo. No hay sondeo del servidor ni cambio de WinRM. Véase [IMsRdpExtendedSettings de Microsoft](https://learn.microsoft.com/en-us/windows/win32/termserv/imsrdpextendedsettings-property).

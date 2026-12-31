@@ -1,0 +1,38 @@
+<Window x:Class="FLIRServiceManager.Views.OperationPrompt"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Width="560" SizeToContent="Height"
+        MinWidth="390" MaxHeight="560" Background="{DynamicResource ConsoleBackground}"
+        Foreground="{DynamicResource ConsoleText}" FontFamily="{DynamicResource BodyFont}" FontSize="13">
+    <Window.Resources>
+        <ResourceDictionary Source="ConsoleTheme.xaml"/>
+    </Window.Resources>
+    <DockPanel Margin="18" KeyboardNavigation.TabNavigation="Cycle">
+        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button x:Name="CancelAction" Content="Cancelar" IsCancel="True" IsDefault="True" Style="{StaticResource ConsoleButton}" ToolTip="Vuelve sin realizar la operación."/>
+            <Button x:Name="WindowsAction" Content="Pedir credenciales" Visibility="Collapsed" Style="{StaticResource ConsoleButton}"
+                    ToolTip="Windows solicitará las credenciales de esta sesión." Click="AskWindows"/>
+            <Button x:Name="AcceptAction" Style="{StaticResource PrimaryAction}" Click="Accept" Margin="0,4"/>
+        </WrapPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,14">
+                    <ContentControl Style="{StaticResource Glyph}" Content="{StaticResource icon.triangle-alert}" Foreground="{DynamicResource ConsoleWarning}" Margin="0,0,10,0"/>
+                    <TextBlock x:Name="Heading" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                </DockPanel>
+                <Border BorderThickness="3,0,0,0" BorderBrush="{DynamicResource ConsoleWarning}" Background="{DynamicResource ConsoleSurface}" Padding="14">
+                    <TextBlock x:Name="Description" TextWrapping="Wrap" LineHeight="21"/>
+                </Border>
+                <CheckBox x:Name="OptionalNla" Visibility="Collapsed" Margin="0,16,0,4"
+                          Foreground="{DynamicResource ConsoleText}" VerticalContentAlignment="Center"
+                          AutomationProperties.Name="Permitir TLS con NLA opcional solo en esta sesión"
+                          Checked="UpdateRdpChoice" Unchecked="UpdateRdpChoice">
+                    <TextBlock TextWrapping="Wrap" Text="Permitir TLS si el servidor no exige NLA, solo en esta sesión"/>
+                </CheckBox>
+                <TextBlock x:Name="CompatibilityHint" Visibility="Collapsed" Margin="20,4,0,0"
+                           Foreground="{DynamicResource ConsoleWarning}" TextWrapping="Wrap" LineHeight="20"
+                           Text="Úsalo solo con un destino autorizado. Puede abrirse el escritorio de inicio de sesión antes de autenticar al usuario. Windows pedirá las credenciales sin usar el perfil de FLIR."/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

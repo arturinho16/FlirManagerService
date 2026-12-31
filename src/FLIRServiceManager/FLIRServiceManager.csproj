@@ -9,7 +9,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>FLIR-Service-Manager</AssemblyName>
-    <Version>0.6.9</Version>
+    <Version>0.6.13</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\FLIR-Service-Manager.ico</ApplicationIcon>
     <PublishSingleFile>true</PublishSingleFile>
